@@ -1,0 +1,9 @@
+{
+  "deliverables": [
+    {"path": "app/_ui/Navbar.jsx", "type": "MODIFY", "description": "Insert a no-op Feedback button li after Contact in the main menu.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/en.js", "type": "MODIFY", "description": "Add navbar.feedback label.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/it.js", "type": "MODIFY", "description": "Add navbar.feedback label (key parity with en.js).", "agent": "Coder"},
+    {"path": "app/styles.css", "type": "MODIFY", "description": "Add navbar button styling matching menu links.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/__tests__/i18n.test.js", "type": "MODIFY", "description": "Add tests for the navbar.feedback dictionary key.", "agent": "Tester"}
+  ]
+}
