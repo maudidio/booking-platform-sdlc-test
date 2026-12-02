@@ -1,0 +1,47 @@
+[
+  {
+    "criterion": "AC-1",
+    "text": "Given a visitor opens the homepage, When the page finishes loading, Then a WhatsApp button is visible.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/whatsapp.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-2",
+    "text": "Given the WhatsApp button is visible, When the visitor clicks it, Then a new tab opens at the configured hotel WhatsApp channel URL.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/whatsapp.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-3",
+    "text": "Given the homepage is viewed at a mobile-width screen, When the page renders, Then the button is visible and does not overlap other content.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/whatsapp.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-4",
+    "text": "Given the button is rendered, When a screen reader reads it, Then it announces a meaningful label such as \"Chat with us on WhatsApp\".",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/whatsapp.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-5",
+    "text": "Given the channel URL is not configured, When the homepage renders, Then the button is hidden instead of linking to an empty or broken URL.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/whatsapp.test.js"
+    ],
+    "status": "test-linked"
+  }
+]
