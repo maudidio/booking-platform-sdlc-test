@@ -6,6 +6,7 @@ const it = {
     home: "Home",
     rooms: "Camere",
     contact: "Contattaci",
+    feedback: "Feedback",
     guestArea: "Area ospiti",
     language: "Lingua",
     toggleMenu: "Apri/chiudi menu",

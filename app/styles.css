@@ -105,6 +105,20 @@ header nav ul {
   color: #dc143c;
 }
 
+.navbar ul button.navbar-feedback-button {
+  font: inherit;
+  text-transform: inherit;
+  color: #161616;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: all 150ms linear;
+}
+
+.navbar ul button.navbar-feedback-button:hover {
+  color: #dc143c;
+}
+
 .toggle-menu-button {
   padding: 2px 8px;
   background-color: transparent;

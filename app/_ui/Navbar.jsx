@@ -42,6 +42,11 @@ function Navbar({ user, signOutAction, dict, locale, errors }) {
               </Link>
             </li>
             <li>
+              <button type="button" className="navbar-feedback-button">
+                {dict.feedback}
+              </button>
+            </li>
+            <li>
               {user ? (
                 <GuestDropdown user={user} signOutAction={signOutAction} dict={dict} />
               ) : (

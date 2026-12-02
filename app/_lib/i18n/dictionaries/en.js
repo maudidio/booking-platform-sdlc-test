@@ -6,6 +6,7 @@ const en = {
     home: "Home",
     rooms: "Rooms",
     contact: "Contact Us",
+    feedback: "Feedback",
     guestArea: "Guest Area",
     language: "Language",
     toggleMenu: "Toggle menu",

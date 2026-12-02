@@ -1,8 +1,11 @@
 {
   "by_executor": {
+    "coder": {
+      "mcp_source_denied": 1
+    },
     "designer": {
       "mcp_source_denied": 1
     }
   },
-  "total": 1
+  "total": 2
 }
