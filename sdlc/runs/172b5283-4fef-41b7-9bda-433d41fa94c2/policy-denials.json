@@ -8,7 +8,10 @@
     },
     "designer": {
       "mcp_source_denied": 1
+    },
+    "tester": {
+      "mcp_source_denied": 1
     }
   },
-  "total": 3
+  "total": 4
 }

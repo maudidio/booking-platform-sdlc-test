@@ -331,3 +331,35 @@ test("AC-1: Invalid locales fallback to default", () => {
     );
   });
 });
+
+// ============================================================================
+// Feedback button: navbar.feedback dictionary key (Navbar.jsx renders dict.feedback)
+// ============================================================================
+
+test("AC-1: en.navbar.feedback equals 'Feedback'", () => {
+  assert.strictEqual(dictionaries.en.navbar.feedback, "Feedback");
+});
+
+test("AC-1: it.navbar.feedback is a non-empty string", () => {
+  assert.strictEqual(typeof dictionaries.it.navbar.feedback, "string");
+  assert.ok(dictionaries.it.navbar.feedback.length > 0);
+});
+
+test("AC-1: en and it both define navbar.feedback (key parity)", () => {
+  assert.ok("feedback" in dictionaries.en.navbar);
+  assert.ok("feedback" in dictionaries.it.navbar);
+});
+
+test("AC-4: en navbar home, rooms, contact, guestArea values unchanged by feedback key", () => {
+  assert.strictEqual(dictionaries.en.navbar.home, "Home");
+  assert.strictEqual(dictionaries.en.navbar.rooms, "Rooms");
+  assert.strictEqual(dictionaries.en.navbar.contact, "Contact Us");
+  assert.strictEqual(dictionaries.en.navbar.guestArea, "Guest Area");
+});
+
+test("AC-4: it navbar home, rooms, contact, guestArea values unchanged by feedback key", () => {
+  assert.strictEqual(dictionaries.it.navbar.home, "Home");
+  assert.strictEqual(dictionaries.it.navbar.rooms, "Camere");
+  assert.strictEqual(dictionaries.it.navbar.contact, "Contattaci");
+  assert.strictEqual(dictionaries.it.navbar.guestArea, "Area ospiti");
+});
