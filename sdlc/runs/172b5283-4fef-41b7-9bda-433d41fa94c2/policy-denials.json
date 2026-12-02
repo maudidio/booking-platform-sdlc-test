@@ -1,5 +1,8 @@
 {
   "by_executor": {
+    "code_reviewer": {
+      "mcp_source_denied": 1
+    },
     "coder": {
       "mcp_source_denied": 1
     },
@@ -7,5 +10,5 @@
       "mcp_source_denied": 1
     }
   },
-  "total": 2
+  "total": 3
 }
