@@ -8,6 +8,8 @@ import Rooms from "./_components/Rooms";
 import LoadingSpinner from "./_ui/LoadingSpinner";
 import { redirect } from "next/navigation";
 import ContactSection from "./_components/ContactSection";
+import WhatsAppButton from "./_components/WhatsAppButton";
+import { getDictionary } from "./_lib/i18n";
 
 export const metadata = {
   title: "Hotel Booking App",
@@ -15,6 +17,7 @@ export const metadata = {
 };
 
 export default async function Home() {
+  const dict = await getDictionary();
   async function bookingSearchAction(formatedRange) {
     "use server";
     redirect(`/rooms?range=${formatedRange}`);
@@ -22,6 +25,7 @@ export default async function Home() {
   return (
     <>
       <HeroSection bookingSearchAction={bookingSearchAction} />
+      <WhatsAppButton label={dict.whatsapp.label} />
       <About />
       <Suspense
         fallback={

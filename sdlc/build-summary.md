@@ -1,41 +1,39 @@
 # Build summary
 
 ## Summary
-Added an English/Italian language selector. The header, rendered by the root layout, has a native `<select>` that calls the `setLanguageAction` server action. The action validates the locale and stores it in the `lang` cookie, then the client calls `router.refresh()`. Dictionaries live in editable `en.js` and `it.js` files with identical key sets. The root layout resolves the locale (default `en`), sets `<html lang>`, and passes dictionary slices to Navbar and Footer. The account layout and GuestDropdown also use dictionary strings. English output is unchanged.
+Added a WhatsApp button to the homepage. A new pure helper `getWhatsAppUrl()` reads `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL`, trims it and accepts it only if it is a valid `https:` URL. Otherwise it returns `null`. A new server component `WhatsAppButton` renders an `<a target="_blank" rel="noopener noreferrer" aria-label={label}>` with the `faWhatsapp` icon and the label, or renders nothing when there is no URL. `page.js` renders it right after `HeroSection` with `dict.whatsapp.label`. Both dictionaries (en, it) got a `whatsapp.label` key.
 
 ## Files changed
-| file | action | description |
+| File | Action | Description |
 |---|---|---|
-| app/app/_lib/i18n/config.js | create | Locales, default, cookie name, labels, `isSupportedLocale`. |
-| app/app/_lib/i18n/dictionaries/en.js | create | English dictionary. |
-| app/app/_lib/i18n/dictionaries/it.js | create | Italian dictionary, same keys as en.js. |
-| app/app/_lib/i18n/dictionaries/index.js | create | Aggregates dictionaries by locale. |
-| app/app/_lib/i18n/index.js | create | `resolveLocale`, `getLocale`, `getDictionary`. |
-| app/app/_lib/i18n/actions.js | create | `setLanguageAction` server action with validation. |
-| app/app/_ui/LanguageSwitcher/index.jsx | create | Client drop-down with a labelled select and a `role="alert"` error. |
-| app/app/_ui/LanguageSwitcher/styles.module.css | create | Styles for the drop-down. |
-| app/app/_ui/Navbar.jsx | modify | Dictionary labels and the language switcher. |
-| app/app/layout.js | modify | Locale resolution, `<html lang>`, props passed to Navbar and Footer. |
-| app/app/_components/Footer/index.jsx | modify | `dict.footer` strings. |
-| app/app/account/layout.jsx | modify | Async layout using `dict.account`. |
-| app/app/_ui/GuestDropdown/GuestDropdown.jsx | modify | `dict.history`, `dict.profile` and `dict.logout`. |
+| app/app/_lib/whatsapp.js | create | `getWhatsAppUrl(raw = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL)` with https validation. |
+| app/app/_components/WhatsAppButton/index.jsx | create | Server component with icon and label, or `null` when no URL. |
+| app/app/_components/WhatsAppButton/styles.module.css | create | In-flow centered button mirroring BookingButton, green #075e54, hover and focus-visible styles, no fixed or absolute positioning. |
+| app/app/page.js | modify | Imports `WhatsAppButton` and `getDictionary`, and renders the button after `HeroSection`. |
+| app/app/_lib/i18n/dictionaries/en.js | modify | Added `whatsapp.label` = "Chat with us on WhatsApp". |
+| app/app/_lib/i18n/dictionaries/it.js | modify | Added `whatsapp.label` = "Scrivici su WhatsApp". |
+
+## Files not changed
+None. The test file `app/app/_lib/__tests__/whatsapp.test.js` is left to the Tester.
 
 ## Unplanned file changes
-None. The test file listed in the design belongs to the Tester. `package.json` was not changed.
+None.
 
 ## New dependencies added
-None.
+None. `@fortawesome/free-brands-svg-icons` was already installed, and `faWhatsapp` is present in it.
 
 ## New environment variables required
-None.
-
-## Assumptions made
-- The project uses Next 14, so `cookies()` is synchronous. `getLocale` is still async so callers can `await` it.
-- GuestDropdown receives the navbar slice. That slice has the extra keys `history`, `profile` and `logout`.
-- No `test` script was added to `package.json`. The Coder must not change the manifest beyond what the design names.
-- Footer contact details (email, phone, address) and the newsletter placeholder are data rather than translatable copy, so they stay hard-coded.
+- `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL`: hotel WhatsApp channel URL (https). Default: unset, which hides the button.
 
 ## Verification
-- `next lint` could not run: the installed `next` rejects the invocation and treats `lint` as a project directory.
-- `npx eslint` picked up ESLint 10, which needs a flat config, so it failed.
-- No test script exists in the project, so no targeted tests were run.
+- ESLint could not run. The repo's `app/.eslintrc.json` is invalid JSON (error at line 4, column 1). This problem was already there and I did not change that file.
+- The existing i18n test suite (`node --test app/_lib/i18n/__tests__/*.test.js`, which includes the en/it parity test) passed 45 of 45.
+- A direct check of the helper gave these results:
+  - A padded `https://whatsapp.com/channel/abc` returned the trimmed URL.
+  - `javascript:alert(1)` returned `null`.
+  - An empty string returned `null`.
+- The component and page were not rendered or run in a browser.
+
+## Assumptions made
+- Deliverable paths in the task (`app/_lib/...`) are relative to the target repo's `app/` directory, so the files live under `app/app/...`.
+- The design found no company guidelines, so I did not search the restricted knowledge base again. I applied repo conventions only.

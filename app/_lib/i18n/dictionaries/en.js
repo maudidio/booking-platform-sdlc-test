@@ -31,6 +31,9 @@ const en = {
     invalidLanguage: "Unsupported language. Supported languages: en, it.",
     languageChangeFailed: "Could not change the language. Please try again.",
   },
+  whatsapp: {
+    label: "Chat with us on WhatsApp",
+  },
 };
 
 export default en;

@@ -1,27 +1,7 @@
 {
-  "run_id": "b8a12584-621b-4f9d-aa33-cc46a6c1c8d3",
-  "created": "2026-11-20T10:57:08.246608+00:00",
+  "run_id": "80969e5b-c149-4618-b5ab-d9652ab81c1c",
+  "created": "2026-12-02T07:08:14.226968+00:00",
   "exceptions": [
-    {
-      "stage": "code_review",
-      "class": "rejected",
-      "detail": "Code review not APPROVED after all retries (sdlc/code-review.md)"
-    },
-    {
-      "stage": "qa",
-      "class": "rejected",
-      "detail": "QA review not APPROVED after all retries (sdlc/qa-review.md)"
-    },
-    {
-      "class": "loop_exhausted",
-      "stage": "code_reviewer",
-      "detail": "coder_loop exhausted after 2 attempts (code_reviewer still 'rejected'); continuing to 'approved' with the finding recorded"
-    },
-    {
-      "stage": "qa",
-      "class": "loop_exhausted",
-      "detail": "qa_loop exhausted after 2 attempts (qa still 'rejected'); continuing to 'approved' with the finding recorded"
-    },
     {
       "stage": "dependency_audit",
       "class": "vulnerable_dependency",

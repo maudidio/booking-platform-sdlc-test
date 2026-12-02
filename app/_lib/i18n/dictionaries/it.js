@@ -31,6 +31,9 @@ const it = {
     invalidLanguage: "Lingua non supportata. Lingue supportate: en, it.",
     languageChangeFailed: "Impossibile cambiare la lingua. Riprova.",
   },
+  whatsapp: {
+    label: "Scrivici su WhatsApp",
+  },
 };
 
 export default it;

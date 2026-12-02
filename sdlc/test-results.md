@@ -1,88 +1,76 @@
 # Test results
 
 ## Summary
-Passed: 43 | Failed: 0 | Skipped: 0 | Duration: ~2s
+Passed: 70 | Failed: 0 | Skipped: 0 | Duration: 0.25s
+(Source: `node --test "app/**/__tests__/*.test.js"` run from `app/`, second run, runner summary `# tests 70 / # pass 70 / # fail 0 / # skipped 0 / # duration_ms 253.05`.)
+
+Build: no build command is declared in run-snapshot.md, so no build was run.
+Lint: `npm run lint` failed before linting anything. `app/.eslintrc.json` is invalid JSON (line 4, column 1). This is a pre-existing config problem, not caused by the Coder's changes. Lint is NOT verified.
 
 ## Test cases
+New file: `app/app/_lib/__tests__/whatsapp.test.js` (25 tests, all executed and passed)
+
 | Test | Status | New/Updated/Existing | Description |
 |---|---|---|---|
-| AC-1: isSupportedLocale('en') returns true | PASS | New | Validates that English locale code is recognized |
-| AC-1: isSupportedLocale('it') returns true | PASS | New | Validates that Italian locale code is recognized |
-| AC-1: resolveLocale('it')==='it' | PASS | New | Validates resolveLocale returns 'it' for Italian input |
-| AC-1: resolveLocale('en')==='en' | PASS | New | Validates resolveLocale returns 'en' for English input |
-| AC-1: resolveLocale with valid locale 'it' returns 'it' | PASS | New | Explicit test for Italian locale resolution |
-| AC-1: resolveLocale with valid locale 'en' returns 'en' | PASS | New | Explicit test for English locale resolution |
-| AC-1: dictionaries.it.navbar.rooms equals 'Camere' | PASS | New | Validates Italian translation for 'Rooms' |
-| AC-1: dictionaries.en.navbar.rooms equals 'Rooms' | PASS | New | Validates English translation for 'Rooms' |
-| AC-1: dictionaries.it.navbar.contact equals 'Contattaci' | PASS | New | Validates Italian translation for 'Contact Us' |
-| AC-1: dictionaries.en.navbar.contact equals 'Contact Us' | PASS | New | Validates English translation for 'Contact Us' |
-| AC-1: dictionaries.en.navbar.guestArea equals 'Guest Area' | PASS | New | Validates English translation for 'Guest Area' |
-| AC-1: dictionaries.it.navbar.guestArea equals 'Area ospiti' | PASS | New | Validates Italian translation for 'Guest Area' |
-| AC-1: dictionaries.it.navbar.home equals 'Home' | PASS | New | Validates untranslated 'Home' in Italian |
-| AC-1: Default locale is English | PASS | New | Validates DEFAULT_LOCALE constant is 'en' |
-| AC-1: Supported locales include both en and it | PASS | New | Validates SUPPORTED_LOCALES array contains both locales |
-| AC-1: Locale labels are defined for all locales | PASS | New | Validates LOCALE_LABELS object has both locales |
-| AC-1: Cookie name is 'lang' | PASS | New | Validates LOCALE_COOKIE constant |
-| AC-1: Footer dictionaries are defined | PASS | New | Validates footer translations exist for both locales |
-| AC-1: Account dictionaries are defined | PASS | New | Validates account translations exist for both locales |
-| AC-1: Default language behavior - resolveLocale without valid locale returns 'en' | PASS | New | Validates fallback to English for null/undefined/empty inputs |
-| AC-1: Dictionary parity - en and it have identical key structures | PASS | New | Validates en.js and it.js have matching key hierarchies |
-| AC-1: All dictionary values are non-empty strings | PASS | New | Validates all translation values are non-empty strings |
-| AC-2: isSupportedLocale('fr') returns false | PASS | New | Validates French locale is rejected |
-| AC-2: isSupportedLocale(undefined) returns false | PASS | New | Validates undefined is rejected |
-| AC-2: isSupportedLocale(null) returns false | PASS | New | Validates null is rejected |
-| AC-2: isSupportedLocale(123) returns false | PASS | New | Validates numeric input is rejected |
-| AC-2: isSupportedLocale('') returns false | PASS | New | Validates empty string is rejected |
-| AC-2: isSupportedLocale('EN') returns false (case-sensitive) | PASS | New | Validates case-sensitive rejection of uppercase 'EN' |
-| AC-2: isSupportedLocale('IT') returns false (case-sensitive) | PASS | New | Validates case-sensitive rejection of uppercase 'IT' |
-| AC-2: isSupportedLocale("it; Path=/") returns false | PASS | New | Validates injection attack is rejected |
-| AC-2: resolveLocale('fr') returns 'en' (fallback to default) | PASS | New | Validates fallback to English for unsupported French locale |
-| AC-2: resolveLocale(undefined) returns 'en' (fallback to default) | PASS | New | Validates fallback for undefined input |
-| AC-2: resolveLocale(null) returns 'en' (fallback to default) | PASS | New | Validates fallback for null input |
-| AC-2: resolveLocale('EN') returns 'en' (case-sensitive rejection, fallback) | PASS | New | Validates case-sensitive fallback for uppercase EN |
-| AC-2: Error message exists for invalid language | PASS | New | Validates invalidLanguage error message in English |
-| AC-2: Error message in Italian for invalid language | PASS | New | Validates invalidLanguage error message in Italian |
-| AC-2: Error message exists for language change failure | PASS | New | Validates languageChangeFailed error message |
-| AC-2: Error messages differ between languages | PASS | New | Validates error messages are localized |
-| AC-2: Error messages are non-empty strings | PASS | New | Validates error message strings are properly defined |
-| AC-2: Validation logic prevents unsupported locales | PASS | New | Comprehensive validation of isSupportedLocale across test cases |
-| AC-2: setLanguageAction validation - rejects unsupported locales | PASS | New | Validates all invalid locales are rejected (fr, '', null, undefined, 123, IT, injection) |
-| AC-2: setLanguageAction validation - accepts supported locales | PASS | New | Validates en and it are accepted |
-| AC-1: Default locale is used for fallback | PASS | New | Validates DEFAULT_LOCALE is used in resolveLocale fallback |
-| AC-1: Valid locales resolve to themselves | PASS | New | Validates all supported locales return unchanged |
-| AC-1: Invalid locales fallback to default | PASS | New | Validates all invalid inputs fallback to English |
+| AC-5: getWhatsAppUrl(undefined) returns null when env is unset | pass | New | Unset env yields null, with and without argument |
+| AC-5: getWhatsAppUrl(null) returns null | pass | New | Null input |
+| AC-5: getWhatsAppUrl("") returns null | pass | New | Empty string |
+| AC-5: getWhatsAppUrl("   ") returns null for whitespace-only input | pass | New | Whitespace only |
+| AC-5: getWhatsAppUrl("not a url") returns null | pass | New | Malformed URL |
+| AC-5: getWhatsAppUrl("javascript:alert(1)") returns null | pass | New | Script scheme rejected |
+| AC-5: getWhatsAppUrl("http://x.com") returns null (plain http rejected) | pass | New | Non-https rejected |
+| AC-5: getWhatsAppUrl("ftp://x.com") returns null (non-https scheme rejected) | pass | New | Non-https scheme rejected |
+| AC-5: getWhatsAppUrl("mailto:a@b.c") returns null | pass | New | Non-web scheme rejected |
+| AC-5: getWhatsAppUrl(123) returns null for non-string input | pass | New | Non-string input |
+| AC-2: getWhatsAppUrl returns a valid https channel URL unchanged | pass | New | Valid URL returned as-is |
+| AC-2: getWhatsAppUrl trims surrounding whitespace from a valid URL | pass | New | Trimmed output |
+| AC-2: getWhatsAppUrl reads NEXT_PUBLIC_WHATSAPP_CHANNEL_URL when called without argument | pass | New | Default env read, env restored after test |
+| AC-4: en.whatsapp.label is 'Chat with us on WhatsApp' | pass | New | English label value |
+| AC-4: it.whatsapp.label is a non-empty string | pass | New | Italian label present |
+| AC-4: en and it have identical whatsapp key sets | pass | New | Dictionary parity for whatsapp |
+| AC-2: WhatsAppButton opens in a new tab with target=_blank | pass | New | Static source check |
+| AC-2: WhatsAppButton sets rel="noopener noreferrer" | pass | New | Static source check |
+| AC-4: WhatsAppButton sets aria-label from the label prop | pass | New | Static source check |
+| AC-2: WhatsAppButton gets its URL from getWhatsAppUrl | pass | New | Static source check |
+| AC-5: WhatsAppButton returns null when no URL is available | pass | New | Static source check of null guard |
+| AC-1: page.js renders WhatsAppButton with dict.whatsapp.label | pass | New | Static source check |
+| AC-1: page.js renders WhatsAppButton after HeroSection | pass | New | Static source check of order |
+| AC-3: WhatsApp button CSS does not use fixed or absolute positioning | pass | New | Static CSS check |
+| AC-3: WhatsApp button wrapper is an in-flow centered flex container | pass | New | Static CSS check |
+
+Existing file: `app/app/_lib/i18n/__tests__/i18n.test.js` (45 tests, all executed and passed, including the en/it parity test)
+
+| Test | Status | New/Updated/Existing | Description |
+|---|---|---|---|
+| i18n.test.js (45 tests) | pass | Existing | Unchanged. Still green after the WhatsApp dictionary keys were added. |
 
 ## Regression report
-No existing tests affected by this feature. This is a new feature with new test coverage only. No regressions detected.
+| Existing test | Result | Classification | Notes |
+|---|---|---|---|
+| i18n.test.js (45 tests, including en/it parity) | pass 45/45 | PASSING | Untouched and green |
 
 ## Coverage areas
+Covered (by executed tests):
+- AC-5: helper returns null for unset, empty, whitespace, malformed, javascript:, http:, ftp:, mailto: and non-string input. Component null guard checked by static source check.
+- AC-2: helper returns valid https URL, trims whitespace, reads the env var by default. Anchor attributes target="_blank", rel="noopener noreferrer", and URL source from getWhatsAppUrl checked by static source check.
+- AC-4: en label value, it label non-empty, en/it whatsapp key parity, aria-label bound to the label prop (static source check).
+- AC-1: page.js renders WhatsAppButton with dict.whatsapp.label, after HeroSection (static source check).
+- AC-3: CSS has no fixed/absolute positioning; wrapper is in-flow flex, centered (static CSS check).
 
-### AC-1 (Valid behavior): ✓ COVERED
-- Locale configuration (SUPPORTED_LOCALES, DEFAULT_LOCALE, LOCALE_COOKIE, LOCALE_LABELS)
-- isSupportedLocale() validation for valid inputs ('en', 'it')
-- resolveLocale() function: valid locale passthrough (en, it) and fallback behavior (null, undefined, '', invalid)
-- Dictionary structure: parity between en.js and it.js (identical key hierarchies)
-- Dictionary content: all values are non-empty strings
-- Dictionary values: verified English and Italian translations for navbar (home, rooms, contact, guestArea), footer (contactUs), and account (signOut)
-- Default language behavior: absence of cookie results in English fallback
-
-### AC-2 (Error handling): ✓ COVERED
-- isSupportedLocale() rejects invalid inputs: 'fr', '', null, undefined, 123, 'EN' (case-sensitive), 'IT' (case-sensitive), "it; Path=/" (injection)
-- resolveLocale() fallback for all invalid inputs
-- Error messages: invalidLanguage (English and Italian), languageChangeFailed (English and Italian)
-- setLanguageAction() validation logic: rejects all invalid inputs, accepts valid locales
-
-### Not covered (design section 8 manual verification):
-- **Runtime behavior not testable in unit environment**: 
-  - Cookie persistence and browser refresh
-  - Navigation between pages with language selection
-  - Mobile viewport responsiveness
-  - `<html lang>` attribute in DOM
-  - These require integration/e2e tests or manual QA, as noted in design section 8
+Not covered (no runtime test):
+- AC-1: the homepage is not rendered; visibility after page load is not tested at runtime.
+- AC-2: no real click or new-tab navigation test. Only the attributes are checked in source.
+- AC-3: no rendered layout or overlap check at a mobile width. Manual QA at about 360px is still required (design section 8).
+- AC-4: the accessible name is not computed from the rendered DOM. Only the source attribute is checked.
+- AC-5: the component is not rendered with the env unset, so the hidden-button behaviour is verified only by the helper and the static guard.
+- Rendering of the FontAwesome icon and the server component under Next.js is not tested.
 
 ## Implementation bugs found
 None
 
 ## Non-blocking observations
-- [note] Framework constraint acknowledged: `next/headers` cannot be mocked in pure Node.js stdlib test environment. The test file defines resolveLocale() locally to avoid importing next/headers in test environment. This is acceptable because the validation logic is indirectly tested via isSupportedLocale(), and setLanguageAction() behavior is verified in the context of its validation contract (returns {ok:false} for invalid input).
-- [minor] The design section 8 lists manual QA verification steps (runtime behavior) that are SKIPPED per snapshot. These should be captured in a separate integration test suite or QA manual checklist if needed in future.
+- [minor] Deliverable path mismatch: the task lists `app/_lib/__tests__/whatsapp.test.js`, but the test lives at `app/app/_lib/__tests__/whatsapp.test.js`, which matches the design (section 3) and the configured glob `app/**/__tests__/*.test.js`. No file was created at the literal deliverable path. The orchestrator should confirm which path is intended.
+- [minor] Lint cannot run: `app/.eslintrc.json` is invalid JSON (line 4, column 1). This was already the case before this run and was not changed by the Coder or Tester. Lint for the new files is therefore unverified.
+- [minor] Several checks are static source-text checks (regexes over JSX and CSS), not behavioural tests. They can pass while the rendered output is wrong. Consider a rendering test once a JSX test setup exists.
+- [note] Manual QA at about 360px width (AC-3) and a click test for the new tab (AC-2) are still needed; they are not automated.
+- [note] A shell command using `${PIPESTATUS[0]}` failed under `/bin/sh` ("Bad substitution"). Totals and exit code were taken from a second run that wrote its output to a log file.
