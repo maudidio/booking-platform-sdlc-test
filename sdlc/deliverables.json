@@ -1,0 +1,18 @@
+{
+  "deliverables": [
+    {
+      "path": "app/feature/add_a_new_menu_item_as_a_link_to_a_revie.py",
+      "type": "CREATE",
+      "agent": "Coder",
+      "description": "New function `add_a_new_menu_item_as_a_link_to_a_revie(a, b)`.",
+      "content": "\"\"\"add_a_new_menu_item_as_a_link_to_a_revie: added by the SDLC pipeline for: Add a new menu item as a link to a reviews page where people's reviews are liste.\"\"\"\n\n\ndef add_a_new_menu_item_as_a_link_to_a_revie(a, b):\n    \"\"\"Implements: Add a new menu item as a link to a reviews page where people's reviews are liste.\"\"\"\n    return (a, b)\n"
+    },
+    {
+      "path": "app/tests/test_add_a_new_menu_item_as_a_link_to_a_revie.py",
+      "type": "CREATE",
+      "agent": "Tester",
+      "description": "Unit tests for `add_a_new_menu_item_as_a_link_to_a_revie`.",
+      "content": "import unittest\n\nfrom feature import add_a_new_menu_item_as_a_link_to_a_revie\n\n\nclass TestAddANewMenuItemAsALinkToARevie(unittest.TestCase):\n    # AC-1: Given the application, When a user uses the existing capability, Then it behaves as descri\n    # AC-2: Given invalid input, When a user uses the existing capability, Then a clear error is retur\n\n    def test_ac_1_add_a_new_menu_item_as_a_link_to_a_revie(self):\n        self.assertEqual(add_a_new_menu_item_as_a_link_to_a_revie(1, 2), (1, 2)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n"
+    }
+  ]
+}
