@@ -1,0 +1,18 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given the English locale, When any page renders the navbar, Then a \"Reviews\" item appears in the menu after \"Contact Us\"."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given the Italian locale, When any page renders the navbar, Then the item shows \"Recensioni\"."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given the navbar is rendered, When the Reviews item is inspected or clicked, Then it has no href or anchor element and the URL does not change."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given en.js and it.js, When the i18n tests run, Then they pass with the same `navbar` keys in both dictionaries."
+  }
+]
