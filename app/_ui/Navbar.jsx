@@ -42,6 +42,9 @@ function Navbar({ user, signOutAction, dict, locale, errors }) {
               </Link>
             </li>
             <li>
+              <span className="navbar-placeholder">{dict.reviews}</span>
+            </li>
+            <li>
               {user ? (
                 <GuestDropdown user={user} signOutAction={signOutAction} dict={dict} />
               ) : (

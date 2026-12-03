@@ -101,6 +101,10 @@ header nav ul {
   transition: all 150ms linear;
 }
 
+.navbar ul .navbar-placeholder {
+  color: #161616;
+}
+
 .navbar ul a:hover, .navbar ul a.active {
   color: #dc143c;
 }
