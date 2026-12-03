@@ -1,34 +1,31 @@
-# Add WhatsApp button to homepage linking to hotel WhatsApp channel
+# Add a "Reviews" item to the navbar menu (no link yet)
 
 ### Goal
 
-Visitors to the homepage can see a WhatsApp button and click it to open the hotel's WhatsApp channel. This story only places the button. It does not implement any WhatsApp integration.
+Add a "Reviews" entry to the main navigation menu, as a placeholder for a future reviews page where people's reviews will be listed. The reviews page does not exist yet, so the item must not link anywhere.
 
 ### Scope
 
-- Add one WhatsApp button to the homepage.
-- The button links to the hotel WhatsApp channel URL, read from a single configuration value.
-- The button shows a WhatsApp icon or label so its purpose is clear.
+- In `app/_ui/Navbar.jsx` (snapshot caf44468cf), add a new `<li>` for Reviews in the main nav list, after "Contact Us" and before the Guest Area item. It is rendered as plain text (for example a `<span>`), not a `Link` and not an `<a>`, with no `href`.
+- Add a `reviews` key to the `navbar` section of both `app/_lib/i18n/dictionaries/en.js` ("Reviews") and `app/_lib/i18n/dictionaries/it.js` ("Recensioni"). Both files must keep identical keys.
+- The item's text color and spacing match the other menu items. It needs no hover or active state.
 
 ### Constraints
 
-- No WhatsApp Business API, messaging, or webhook integration.
-- Do not change the booking flow.
-- Reuse the existing button and icon styles if the codebase has them.
-- The target repository could not be read during planning, so the implementer must confirm where the homepage component lives.
-- The link opens in a new tab with rel="noopener noreferrer".
+- Do not create the reviews page or route, and do not add any href, onClick navigation or router push.
+- Do not change the footer, other menu items, or existing dictionary keys.
+- Clicking the item must not navigate or change the URL.
+- Existing i18n tests (`app/_lib/i18n/__tests__/i18n.test.js`) must keep passing.
 
 ### Acceptance criteria
 
-- AC-1: Given a visitor opens the homepage, When the page finishes loading, Then a WhatsApp button is visible.
-- AC-2: Given the WhatsApp button is visible, When the visitor clicks it, Then a new tab opens at the configured hotel WhatsApp channel URL.
-- AC-3: Given the homepage is viewed at a mobile-width screen, When the page renders, Then the button is visible and does not overlap other content.
-- AC-4: Given the button is rendered, When a screen reader reads it, Then it announces a meaningful label such as "Chat with us on WhatsApp".
-- AC-5: Given the channel URL is not configured, When the homepage renders, Then the button is hidden instead of linking to an empty or broken URL.
+- AC-1: Given the English locale, When any page renders the navbar, Then a "Reviews" item appears in the menu after "Contact Us".
+- AC-2: Given the Italian locale, When any page renders the navbar, Then the item shows "Recensioni".
+- AC-3: Given the navbar is rendered, When the Reviews item is inspected or clicked, Then it has no href or anchor element and the URL does not change.
+- AC-4: Given en.js and it.js, When the i18n tests run, Then they pass with the same `navbar` keys in both dictionaries.
 
 ### Non-goals
 
-- Sending or receiving WhatsApp messages.
-- Click tracking or analytics for the button.
-- Redesigning the homepage or changing other sections.
-- Changing the booking flow.
+- Building the reviews page, its data, or any review listing.
+- Adding the item to the footer.
+- Adding the link once the page exists (separate future story).
