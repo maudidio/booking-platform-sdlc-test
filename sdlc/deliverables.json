@@ -1,0 +1,9 @@
+{
+  "deliverables": [
+    {"path": "app/_ui/Navbar.jsx", "type": "MODIFY", "description": "Add a plain-text Reviews <li> (span, no link) after Contact Us and before Guest Area.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/en.js", "type": "MODIFY", "description": "Add navbar.reviews = \"Reviews\".", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/it.js", "type": "MODIFY", "description": "Add navbar.reviews = \"Recensioni\".", "agent": "Coder"},
+    {"path": "app/_lib/i18n/__tests__/i18n.test.js", "type": "MODIFY", "description": "Add assertions for navbar.reviews in en and it.", "agent": "Tester"},
+    {"path": "app/_ui/__tests__/navbar-reviews.test.js", "type": "CREATE", "description": "Static source test: Reviews item position and absence of href/anchor/onClick.", "agent": "Tester"}
+  ]
+}
