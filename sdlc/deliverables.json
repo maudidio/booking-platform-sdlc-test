@@ -1,0 +1,9 @@
+{
+  "deliverables": [
+    {"path": "app/_ui/Navbar.jsx", "type": "MODIFY", "description": "Add plain-text Reviews li/span after Contact Us and before Guest Area, no link.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/en.js", "type": "MODIFY", "description": "Add navbar.reviews = \"Reviews\".", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/it.js", "type": "MODIFY", "description": "Add navbar.reviews = \"Recensioni\".", "agent": "Coder"},
+    {"path": "app/styles.css", "type": "MODIFY", "description": "Add .navbar ul .nav-placeholder rule so the span matches link text color.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/__tests__/navbar-reviews.test.js", "type": "CREATE", "description": "Tests for Reviews label in en/it, placement, no link, and key parity.", "agent": "Tester"}
+  ]
+}
