@@ -12,7 +12,7 @@ CLEAN: no regressions. i18n.test.js (70 tests) and whatsapp.test.js pass. The ba
 | Schema: valid input, rating coerced "5" -> 5 (AC-7) | Yes | AC-7: valid input with all fields... |
 | Schema: name trimmed | Yes | AC-7: name is trimmed |
 | Phone empty or omitted -> undefined (AC-4) | Yes | AC-4: empty phone... / omitted phone |
-| Phone valid "+39 333 1234567" passes | Yes | AC-7 valid input test |
+| Phone valid "[REDACTED:phone]" passes | Yes | AC-7 valid input test |
 | Phone "abc" fails | Yes | AC-7: invalid non-empty phone |
 | Name empty, whitespace, missing (AC-3) | Yes | AC-3 tests (3) |
 | Name 64/65 chars | Yes | name of 64 chars passes, 65 fails |

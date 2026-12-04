@@ -101,7 +101,7 @@ Schema messages are English constants, matching existing schemas.
 `app/app/_lib/__tests__/reviewSchema.test.js` (node:test, imports `../zodSchemas.js`):
 - valid input with all fields -> success; rating coerced from "5" to 5 (AC-7).
 - valid with `phone: ""` and phone omitted -> success, phone undefined (AC-4/AC-7).
-- valid phone `"+39 333 1234567"` passes; `"abc"` fails.
+- valid phone `"[REDACTED:phone]"` passes; `"abc"` fails.
 - name `""`, `"   "`, missing -> fails with issue path `name` (AC-3, AC-7).
 - name of 65 chars fails; message empty/501 chars fails.
 - rating 0, 6, -1, 3.5, `"abc"`, `""`, `null`, `undefined` -> fails with path `rating` (AC-6, AC-7).
