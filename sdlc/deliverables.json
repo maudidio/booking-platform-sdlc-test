@@ -1,0 +1,12 @@
+{
+  "deliverables": [
+    {"path": "app/_lib/filterReviews.js", "type": "CREATE", "description": "Pure case-insensitive substring filter on review message, empty query returns all.", "agent": "Coder"},
+    {"path": "app/_lib/__tests__/filterReviews.test.js", "type": "CREATE", "description": "Unit tests for filterReviews plus dictionary parity and source checks for the filter UI.", "agent": "Tester"},
+    {"path": "app/reviews/_components/ReviewsSection/index.jsx", "type": "CREATE", "description": "Client component with filter input, Clear filter button and filtered ReviewList.", "agent": "Coder"},
+    {"path": "app/reviews/_components/ReviewsSection/styles.module.css", "type": "CREATE", "description": "Styles for the filter row.", "agent": "Coder"},
+    {"path": "app/reviews/_components/ReviewList/index.jsx", "type": "MODIFY", "description": "Show a 'no reviews found' message when a filter yields no results.", "agent": "Coder"},
+    {"path": "app/reviews/page.js", "type": "MODIFY", "description": "Render ReviewsSection instead of ReviewList.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/en.js", "type": "MODIFY", "description": "Add English filter strings under reviews.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/it.js", "type": "MODIFY", "description": "Add Italian filter strings under reviews.", "agent": "Coder"}
+  ]
+}
