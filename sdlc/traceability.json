@@ -1,0 +1,63 @@
+[
+  {
+    "criterion": "AC-1",
+    "text": "Given the home page, When the user looks at the navbar, Then a \"Reviews\" item is shown and clicking it opens `/reviews`.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/reviewSchema.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-2",
+    "text": "Given the Reviews page, When it loads, Then the form (name, phone, message, 1-5 star rating) is shown with existing reviews listed below it.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/reviewSchema.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-3",
+    "text": "Given the form with an empty name, When the user submits, Then the review is not saved and a validation error is shown for name.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/reviewSchema.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-4",
+    "text": "Given name, rating and message are filled and phone is empty, When the user submits, Then the review is saved and appears at the top of the list on the same page.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/reviewSchema.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-5",
+    "text": "Given several reviews exist, When the page loads, Then they are ordered newest first.",
+    "probes": [],
+    "tests": [],
+    "status": "UNCOVERED"
+  },
+  {
+    "criterion": "AC-6",
+    "text": "Given a rating outside 1-5 or none selected, When the user submits, Then the review is rejected with an error.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/reviewSchema.test.js"
+    ],
+    "status": "test-linked"
+  },
+  {
+    "criterion": "AC-7",
+    "text": "Given the schema unit tests, When `node --test` runs, Then they cover valid input, missing name, optional phone and invalid rating.",
+    "probes": [],
+    "tests": [
+      "app/app/_lib/__tests__/reviewSchema.test.js"
+    ],
+    "status": "test-linked"
+  }
+]
