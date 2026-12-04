@@ -27,6 +27,10 @@ const en = {
     success: "Thank you! Your review has been published",
     listTitle: "What our guests say",
     empty: "No reviews yet. Be the first!",
+    filterLabel: "Filter reviews by text",
+    filterPlaceholder: "Search in reviews...",
+    clearFilter: "Clear filter",
+    noResults: "No reviews found",
     anonymousError: "Please check the highlighted fields",
   },
   footer: {
