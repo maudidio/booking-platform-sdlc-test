@@ -2,10 +2,14 @@
 
 | Criterion | Probe(s) | Test file(s) | Status |
 |---|---|---|---|
-| **AC-1** Given a visitor opens the homepage, When the page finishes loading, Then a Whats | - | app/app/_lib/__tests__/whatsapp.test.js | test-linked |
-| **AC-2** Given the WhatsApp button is visible, When the visitor clicks it, Then a new tab | - | app/app/_lib/__tests__/whatsapp.test.js | test-linked |
-| **AC-3** Given the homepage is viewed at a mobile-width screen, When the page renders, Th | - | app/app/_lib/__tests__/whatsapp.test.js | test-linked |
-| **AC-4** Given the button is rendered, When a screen reader reads it, Then it announces a | - | app/app/_lib/__tests__/whatsapp.test.js | test-linked |
-| **AC-5** Given the channel URL is not configured, When the homepage renders, Then the but | - | app/app/_lib/__tests__/whatsapp.test.js | test-linked |
+| **AC-1** Given the home page, When the user looks at the navbar, Then a "Reviews" item is | - | app/app/_lib/__tests__/reviewSchema.test.js | test-linked |
+| **AC-2** Given the Reviews page, When it loads, Then the form (name, phone, message, 1-5  | - | app/app/_lib/__tests__/reviewSchema.test.js | test-linked |
+| **AC-3** Given the form with an empty name, When the user submits, Then the review is not | - | app/app/_lib/__tests__/reviewSchema.test.js | test-linked |
+| **AC-4** Given name, rating and message are filled and phone is empty, When the user subm | - | app/app/_lib/__tests__/reviewSchema.test.js | test-linked |
+| **AC-5** Given several reviews exist, When the page loads, Then they are ordered newest f | - | - | UNCOVERED |
+| **AC-6** Given a rating outside 1-5 or none selected, When the user submits, Then the rev | - | app/app/_lib/__tests__/reviewSchema.test.js | test-linked |
+| **AC-7** Given the schema unit tests, When `node --test` runs, Then they cover valid inpu | - | app/app/_lib/__tests__/reviewSchema.test.js | test-linked |
+
+⚠️ Not covered by any probe or test: AC-5.
 
 Test-linked criteria pass or fail with the suite: PASS

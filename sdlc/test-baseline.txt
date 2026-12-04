@@ -1,281 +1,281 @@
-ule" to /home/maurodidio/ai-native-sdlc/.runs/stack/80969e5b-c149-4618-b5ab-d9652ab81c1c/work/app/package.json.
+ /home/maurodidio/ai-native-sdlc/.runs/stack/97ee7210-3849-43ff-ae03-7f214e5deb24/work/app/package.json.
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: AC-1: isSupportedLocale('en') returns true
-ok 1 - AC-1: isSupportedLocale('en') returns true
+ok 26 - AC-1: isSupportedLocale('en') returns true
   ---
-  duration_ms: 2.374138
+  duration_ms: 7.897428
   type: 'test'
   ...
 # Subtest: AC-1: isSupportedLocale('it') returns true
-ok 2 - AC-1: isSupportedLocale('it') returns true
+ok 27 - AC-1: isSupportedLocale('it') returns true
   ---
-  duration_ms: 0.314712
+  duration_ms: 0.800852
   type: 'test'
   ...
 # Subtest: AC-1: resolveLocale('it')==='it'
-ok 3 - AC-1: resolveLocale('it')==='it'
+ok 28 - AC-1: resolveLocale('it')==='it'
   ---
-  duration_ms: 0.142542
+  duration_ms: 0.338077
   type: 'test'
   ...
 # Subtest: AC-1: resolveLocale('en')==='en'
-ok 4 - AC-1: resolveLocale('en')==='en'
+ok 29 - AC-1: resolveLocale('en')==='en'
   ---
-  duration_ms: 0.332236
+  duration_ms: 0.602721
   type: 'test'
   ...
 # Subtest: AC-1: resolveLocale with valid locale 'it' returns 'it'
-ok 5 - AC-1: resolveLocale with valid locale 'it' returns 'it'
+ok 30 - AC-1: resolveLocale with valid locale 'it' returns 'it'
   ---
-  duration_ms: 0.166948
+  duration_ms: 0.259082
   type: 'test'
   ...
 # Subtest: AC-1: resolveLocale with valid locale 'en' returns 'en'
-ok 6 - AC-1: resolveLocale with valid locale 'en' returns 'en'
+ok 31 - AC-1: resolveLocale with valid locale 'en' returns 'en'
   ---
-  duration_ms: 0.228091
+  duration_ms: 0.160833
   type: 'test'
   ...
 # Subtest: AC-1: dictionaries.it.navbar.rooms equals 'Camere'
-ok 7 - AC-1: dictionaries.it.navbar.rooms equals 'Camere'
+ok 32 - AC-1: dictionaries.it.navbar.rooms equals 'Camere'
   ---
-  duration_ms: 0.112033
+  duration_ms: 0.138786
   type: 'test'
   ...
 # Subtest: AC-1: dictionaries.en.navbar.rooms equals 'Rooms'
-ok 8 - AC-1: dictionaries.en.navbar.rooms equals 'Rooms'
+ok 33 - AC-1: dictionaries.en.navbar.rooms equals 'Rooms'
   ---
-  duration_ms: 0.097361
+  duration_ms: 0.126418
   type: 'test'
   ...
 # Subtest: AC-1: dictionaries.it.navbar.contact equals 'Contattaci'
-ok 9 - AC-1: dictionaries.it.navbar.contact equals 'Contattaci'
+ok 34 - AC-1: dictionaries.it.navbar.contact equals 'Contattaci'
   ---
-  duration_ms: 0.317696
+  duration_ms: 0.464704
   type: 'test'
   ...
 # Subtest: AC-1: dictionaries.en.navbar.contact equals 'Contact Us'
-ok 10 - AC-1: dictionaries.en.navbar.contact equals 'Contact Us'
+ok 35 - AC-1: dictionaries.en.navbar.contact equals 'Contact Us'
   ---
-  duration_ms: 0.53312
+  duration_ms: 0.55246
   type: 'test'
   ...
 # Subtest: AC-1: dictionaries.en.navbar.guestArea equals 'Guest Area'
-ok 11 - AC-1: dictionaries.en.navbar.guestArea equals 'Guest Area'
+ok 36 - AC-1: dictionaries.en.navbar.guestArea equals 'Guest Area'
   ---
-  duration_ms: 0.242403
+  duration_ms: 0.219294
   type: 'test'
   ...
 # Subtest: AC-1: dictionaries.it.navbar.guestArea equals 'Area ospiti'
-ok 12 - AC-1: dictionaries.it.navbar.guestArea equals 'Area ospiti'
+ok 37 - AC-1: dictionaries.it.navbar.guestArea equals 'Area ospiti'
   ---
-  duration_ms: 0.352114
+  duration_ms: 0.232331
   type: 'test'
   ...
 # Subtest: AC-1: dictionaries.it.navbar.home equals 'Home'
-ok 13 - AC-1: dictionaries.it.navbar.home equals 'Home'
+ok 38 - AC-1: dictionaries.it.navbar.home equals 'Home'
   ---
-  duration_ms: 0.147765
+  duration_ms: 0.159498
   type: 'test'
   ...
 # Subtest: AC-1: Default locale is English
-ok 14 - AC-1: Default locale is English
+ok 39 - AC-1: Default locale is English
   ---
-  duration_ms: 0.081358
+  duration_ms: 0.124985
   type: 'test'
   ...
 # Subtest: AC-1: Supported locales include both en and it
-ok 15 - AC-1: Supported locales include both en and it
+ok 40 - AC-1: Supported locales include both en and it
   ---
-  duration_ms: 1.568642
+  duration_ms: 2.074428
   type: 'test'
   ...
 # Subtest: AC-1: Locale labels are defined for all locales
-ok 16 - AC-1: Locale labels are defined for all locales
+ok 41 - AC-1: Locale labels are defined for all locales
   ---
-  duration_ms: 0.097996
+  duration_ms: 0.129938
   type: 'test'
   ...
 # Subtest: AC-1: Cookie name is 'lang'
-ok 17 - AC-1: Cookie name is 'lang'
+ok 42 - AC-1: Cookie name is 'lang'
   ---
-  duration_ms: 0.064082
+  duration_ms: 0.10343
   type: 'test'
   ...
 # Subtest: AC-1: Footer dictionaries are defined
-ok 18 - AC-1: Footer dictionaries are defined
+ok 43 - AC-1: Footer dictionaries are defined
   ---
-  duration_ms: 0.133117
+  duration_ms: 0.188387
   type: 'test'
   ...
 # Subtest: AC-1: Account dictionaries are defined
-ok 19 - AC-1: Account dictionaries are defined
+ok 44 - AC-1: Account dictionaries are defined
   ---
-  duration_ms: 0.070287
+  duration_ms: 0.083353
   type: 'test'
   ...
 # Subtest: AC-1: Default language behavior - resolveLocale without valid locale returns 'en'
-ok 20 - AC-1: Default language behavior - resolveLocale without valid locale returns 'en'
+ok 45 - AC-1: Default language behavior - resolveLocale without valid locale returns 'en'
   ---
-  duration_ms: 0.12353
+  duration_ms: 0.092311
   type: 'test'
   ...
 # Subtest: AC-1: Dictionary parity - en and it have identical key structures
-ok 21 - AC-1: Dictionary parity - en and it have identical key structures
+ok 46 - AC-1: Dictionary parity - en and it have identical key structures
   ---
-  duration_ms: 0.60093
+  duration_ms: 0.592751
   type: 'test'
   ...
 # Subtest: AC-1: All dictionary values are non-empty strings
-ok 22 - AC-1: All dictionary values are non-empty strings
+ok 47 - AC-1: All dictionary values are non-empty strings
   ---
-  duration_ms: 0.672536
+  duration_ms: 0.665271
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale('fr') returns false
-ok 23 - AC-2: isSupportedLocale('fr') returns false
+ok 48 - AC-2: isSupportedLocale('fr') returns false
   ---
-  duration_ms: 0.157297
+  duration_ms: 0.234532
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale(undefined) returns false
-ok 24 - AC-2: isSupportedLocale(undefined) returns false
+ok 49 - AC-2: isSupportedLocale(undefined) returns false
   ---
-  duration_ms: 0.070516
+  duration_ms: 0.164524
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale(null) returns false
-ok 25 - AC-2: isSupportedLocale(null) returns false
+ok 50 - AC-2: isSupportedLocale(null) returns false
   ---
-  duration_ms: 0.056202
+  duration_ms: 0.138212
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale(123) returns false
-ok 26 - AC-2: isSupportedLocale(123) returns false
+ok 51 - AC-2: isSupportedLocale(123) returns false
   ---
-  duration_ms: 0.054906
+  duration_ms: 0.553747
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale('') returns false
-ok 27 - AC-2: isSupportedLocale('') returns false
+ok 52 - AC-2: isSupportedLocale('') returns false
   ---
-  duration_ms: 0.095033
+  duration_ms: 0.35994
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale('EN') returns false (case-sensitive)
-ok 28 - AC-2: isSupportedLocale('EN') returns false (case-sensitive)
+ok 53 - AC-2: isSupportedLocale('EN') returns false (case-sensitive)
   ---
-  duration_ms: 0.239348
+  duration_ms: 0.21865
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale('IT') returns false (case-sensitive)
-ok 29 - AC-2: isSupportedLocale('IT') returns false (case-sensitive)
+ok 54 - AC-2: isSupportedLocale('IT') returns false (case-sensitive)
   ---
-  duration_ms: 0.061952
+  duration_ms: 0.300065
   type: 'test'
   ...
 # Subtest: AC-2: isSupportedLocale("it; Path=/") returns false
-ok 30 - AC-2: isSupportedLocale("it; Path=/") returns false
+ok 55 - AC-2: isSupportedLocale("it; Path=/") returns false
   ---
-  duration_ms: 0.047421
+  duration_ms: 0.187022
   type: 'test'
   ...
 # Subtest: AC-2: resolveLocale('fr') returns 'en' (fallback to default)
-ok 31 - AC-2: resolveLocale('fr') returns 'en' (fallback to default)
+ok 56 - AC-2: resolveLocale('fr') returns 'en' (fallback to default)
   ---
-  duration_ms: 0.054608
+  duration_ms: 0.173326
   type: 'test'
   ...
 # Subtest: AC-2: resolveLocale(undefined) returns 'en' (fallback to default)
-ok 32 - AC-2: resolveLocale(undefined) returns 'en' (fallback to default)
+ok 57 - AC-2: resolveLocale(undefined) returns 'en' (fallback to default)
   ---
-  duration_ms: 0.044088
+  duration_ms: 0.327267
   type: 'test'
   ...
 # Subtest: AC-2: resolveLocale(null) returns 'en' (fallback to default)
-ok 33 - AC-2: resolveLocale(null) returns 'en' (fallback to default)
+ok 58 - AC-2: resolveLocale(null) returns 'en' (fallback to default)
   ---
-  duration_ms: 0.049058
+  duration_ms: 0.356476
   type: 'test'
   ...
 # Subtest: AC-2: resolveLocale('EN') returns 'en' (case-sensitive rejection, fallback)
-ok 34 - AC-2: resolveLocale('EN') returns 'en' (case-sensitive rejection, fallback)
+ok 59 - AC-2: resolveLocale('EN') returns 'en' (case-sensitive rejection, fallback)
   ---
-  duration_ms: 0.046073
+  duration_ms: 0.236019
   type: 'test'
   ...
 # Subtest: AC-2: Error message exists for invalid language
-ok 35 - AC-2: Error message exists for invalid language
+ok 60 - AC-2: Error message exists for invalid language
   ---
-  duration_ms: 0.075223
+  duration_ms: 0.382
   type: 'test'
   ...
 # Subtest: AC-2: Error message in Italian for invalid language
-ok 36 - AC-2: Error message in Italian for invalid language
+ok 61 - AC-2: Error message in Italian for invalid language
   ---
-  duration_ms: 0.061297
+  duration_ms: 0.297459
   type: 'test'
   ...
 # Subtest: AC-2: Error message exists for language change failure
-ok 37 - AC-2: Error message exists for language change failure
+ok 62 - AC-2: Error message exists for language change failure
   ---
-  duration_ms: 0.046985
+  duration_ms: 0.251361
   type: 'test'
   ...
 # Subtest: AC-2: Error messages differ between languages
-ok 38 - AC-2: Error messages differ between languages
+ok 63 - AC-2: Error messages differ between languages
   ---
-  duration_ms: 0.106974
+  duration_ms: 0.261046
   type: 'test'
   ...
 # Subtest: AC-2: Error messages are non-empty strings
-ok 39 - AC-2: Error messages are non-empty strings
+ok 64 - AC-2: Error messages are non-empty strings
   ---
-  duration_ms: 0.062528
+  duration_ms: 0.10764
   type: 'test'
   ...
 # Subtest: AC-2: Validation logic prevents unsupported locales
-ok 40 - AC-2: Validation logic prevents unsupported locales
+ok 65 - AC-2: Validation logic prevents unsupported locales
   ---
-  duration_ms: 0.196749
+  duration_ms: 0.182622
   type: 'test'
   ...
 # Subtest: AC-2: setLanguageAction validation - rejects unsupported locales
-ok 41 - AC-2: setLanguageAction validation - rejects unsupported locales
+ok 66 - AC-2: setLanguageAction validation - rejects unsupported locales
   ---
-  duration_ms: 0.083908
+  duration_ms: 0.282347
   type: 'test'
   ...
 # Subtest: AC-2: setLanguageAction validation - accepts supported locales
-ok 42 - AC-2: setLanguageAction validation - accepts supported locales
+ok 67 - AC-2: setLanguageAction validation - accepts supported locales
   ---
-  duration_ms: 0.06281
+  duration_ms: 0.103653
   type: 'test'
   ...
 # Subtest: AC-1: Default locale is used for fallback
-ok 43 - AC-1: Default locale is used for fallback
+ok 68 - AC-1: Default locale is used for fallback
   ---
-  duration_ms: 0.05135
+  duration_ms: 0.066317
   type: 'test'
   ...
 # Subtest: AC-1: Valid locales resolve to themselves
-ok 44 - AC-1: Valid locales resolve to themselves
+ok 69 - AC-1: Valid locales resolve to themselves
   ---
-  duration_ms: 0.069905
+  duration_ms: 0.086526
   type: 'test'
   ...
 # Subtest: AC-1: Invalid locales fallback to default
-ok 45 - AC-1: Invalid locales fallback to default
+ok 70 - AC-1: Invalid locales fallback to default
   ---
-  duration_ms: 0.082759
+  duration_ms: 0.116567
   type: 'test'
   ...
-1..45
-# tests 45
+1..70
+# tests 70
 # suites 0
-# pass 45
+# pass 70
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 332.55621
+# duration_ms 411.659519

@@ -1,7 +1,32 @@
 {
-  "run_id": "80969e5b-c149-4618-b5ab-d9652ab81c1c",
-  "created": "2026-12-02T07:08:14.226968+00:00",
+  "run_id": "97ee7210-3849-43ff-ae03-7f214e5deb24",
+  "created": "2026-12-04T16:29:50.882256+00:00",
   "exceptions": [
+    {
+      "stage": "code_review",
+      "class": "rejected",
+      "detail": "Code review not APPROVED after all retries (sdlc/code-review.md)"
+    },
+    {
+      "stage": "qa",
+      "class": "rejected",
+      "detail": "QA review not APPROVED after all retries (sdlc/qa-review.md)"
+    },
+    {
+      "stage": "code_reviewer",
+      "class": "loop_exhausted",
+      "detail": "coder_loop exhausted after 2 attempts (code_reviewer still 'rejected'); continuing to 'approved' with the finding recorded"
+    },
+    {
+      "stage": "code_reviewer",
+      "class": "loop_exhausted",
+      "detail": "coder_loop exhausted after 2 attempts (code_reviewer still 'rejected'); continuing to 'approved' with the finding recorded"
+    },
+    {
+      "stage": "qa",
+      "class": "loop_exhausted",
+      "detail": "qa_loop exhausted after 2 attempts (qa still 'rejected'); continuing to 'approved' with the finding recorded"
+    },
     {
       "stage": "dependency_audit",
       "class": "vulnerable_dependency",
@@ -81,6 +106,11 @@
       "stage": "dependency_audit",
       "class": "vulnerable_dependency",
       "detail": "zod: new high/critical advisory"
+    },
+    {
+      "stage": "traceability",
+      "class": "criteria_uncovered",
+      "detail": "not covered by any probe or test: AC-5"
     }
   ]
 }

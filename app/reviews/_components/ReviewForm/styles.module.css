@@ -1,0 +1,77 @@
+.reviewForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.reviewForm label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.reviewForm input[type="text"],
+.reviewForm input[type="tel"],
+.reviewForm textarea {
+  border: none;
+  font-size: 18px;
+  outline: 1px solid #ddd;
+  padding: 12px 16px;
+  width: 100%;
+  box-shadow: 1px 1px 2px 1px #e7e7e7, -1px -1px 2px 1px #e7e7e7;
+  transition: all 150ms linear;
+}
+
+.reviewForm input[type="text"]:focus,
+.reviewForm input[type="tel"]:focus,
+.reviewForm textarea:focus {
+  box-shadow: 1px 1px 2px 1px #172554, -1px -1px 2px 1px #172554;
+}
+
+.reviewForm textarea {
+  resize: vertical;
+}
+
+.rating {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.rating legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.ratingOptions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ratingOption {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ratingOption label {
+  margin-bottom: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.ratingOption input:checked + label {
+  color: #dc143c;
+  font-weight: 600;
+}
+
+.errorMessage {
+  color: #ce0303;
+  font-size: 14px;
+  display: inline-block;
+  margin-top: 8px;
+  padding-left: 6px;
+}

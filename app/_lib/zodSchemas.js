@@ -72,6 +72,34 @@ export const signupSchema = z
     path: ["confirm_password"],
   });
 
+export const reviewSchema = z.object({
+  name: z
+    .string({ required_error: "Name is required" })
+    .trim()
+    .min(1, { message: "Name is required" })
+    .max(64, { message: "Name cannot exceed 64 characters" }),
+  phone: z.preprocess(
+    (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+    z
+      .string()
+      .trim()
+      .regex(/^\+?[0-9]{1,4}?[-.\s]?(\(?\d{1,3}?\)?[-.\s]?){1,4}\d{1,4}$/, {
+        message: "Invalid phone number",
+      })
+      .optional()
+  ),
+  message: z
+    .string({ required_error: "Message is required" })
+    .trim()
+    .min(1, { message: "Message is required" })
+    .max(500, { message: "Message cannot exceed 500 characters" }),
+  rating: z.coerce
+    .number({ invalid_type_error: "Rating must be between 1 and 5" })
+    .int({ message: "Rating must be between 1 and 5" })
+    .min(1, { message: "Rating must be between 1 and 5" })
+    .max(5, { message: "Rating must be between 1 and 5" }),
+});
+
 export const contactSchema = z.object({
   fullname: z
     .string({ required_error: "Fullname is required" })

@@ -2,8 +2,8 @@
 
 - repo: maudidio/booking-platform-sdlc-test
 - base branch: main
-- base commit: f5358fc0b09d60554618571a53ae6b9ce692a667
-- work branch: sdlc/run/80969e5b-c149-4618-b5ab-d9652ab81c1c
+- base commit: caf44468cf36f35620911d48232ec42d183aad3f
+- work branch: sdlc/run/97ee7210-3849-43ff-ae03-7f214e5deb24
 - stack: python
 - test command: `node --test "app/**/__tests__/*.test.js"` (run from `app/`)
 - target repo is checked out under `app/`; SDLC artefacts go to `sdlc/`
@@ -55,6 +55,9 @@
 - app/app/_components/Rooms/index.jsx
 - app/app/_components/Rooms/styles.module.css
 - app/app/_components/Slider.jsx
+- app/app/_components/WhatsAppButton/index.jsx
+- app/app/_components/WhatsAppButton/styles.module.css
+- app/app/_lib/__tests__/whatsapp.test.js
 - app/app/_lib/actions.js
 - app/app/_lib/authjs/credentialsCallback.js
 - app/app/_lib/i18n/__tests__/i18n.test.js
@@ -71,6 +74,7 @@
 - app/app/_lib/supabase/reservations.js
 - app/app/_lib/supabase/rooms.js
 - app/app/_lib/supabase/supabaseRiskyClient.js
+- app/app/_lib/whatsapp.js
 - app/app/_lib/zodSchemas.js
 - app/app/_ui/Alert/index.jsx
 - app/app/_ui/Alert/styles.module.css
@@ -311,7 +315,3 @@
 - app/node_modules/@auth/core/lib/utils/callback-url.d.ts
 - app/node_modules/@auth/core/lib/utils/callback-url.d.ts.map
 - app/node_modules/@auth/core/lib/utils/callback-url.js
-- app/node_modules/@auth/core/lib/utils/cookie.d.ts
-- app/node_modules/@auth/core/lib/utils/cookie.d.ts.map
-- app/node_modules/@auth/core/lib/utils/cookie.js
-- app/node_modules/@auth/core/lib/utils/date.d.ts

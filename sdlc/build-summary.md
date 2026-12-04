@@ -1,39 +1,40 @@
 # Build summary
 
 ## Summary
-Added a WhatsApp button to the homepage. A new pure helper `getWhatsAppUrl()` reads `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL`, trims it and accepts it only if it is a valid `https:` URL. Otherwise it returns `null`. A new server component `WhatsAppButton` renders an `<a target="_blank" rel="noopener noreferrer" aria-label={label}>` with the `faWhatsapp` icon and the label, or renders nothing when there is no URL. `page.js` renders it right after `HeroSection` with `dict.whatsapp.label`. Both dictionaries (en, it) got a `whatsapp.label` key.
+Implemented the public /reviews page (form with name, optional phone, message and 1-5 star rating above a newest-first list), the `reviewSchema`, the `reviews.js` data module, `createReviewAction`, and en/it dictionary entries. In this pass the Navbar rework was re-applied with targeted edit_file() replacements: a sorted `items` array (`localeCompare(label, locale)`), a FontAwesome icon (faEnvelope, faHouse, faStar, faBed, faUser) with `aria-hidden` plus the visible label in each link, a Reviews item linking to `/reviews` (active when `pathname.startsWith("/reviews")`), and `GuestDropdown` kept in the Guest Area slot when a user is logged in. The result was confirmed by re-reading the file after the edits.
 
 ## Files changed
 | File | Action | Description |
 |---|---|---|
-| app/app/_lib/whatsapp.js | create | `getWhatsAppUrl(raw = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL)` with https validation. |
-| app/app/_components/WhatsAppButton/index.jsx | create | Server component with icon and label, or `null` when no URL. |
-| app/app/_components/WhatsAppButton/styles.module.css | create | In-flow centered button mirroring BookingButton, green #075e54, hover and focus-visible styles, no fixed or absolute positioning. |
-| app/app/page.js | modify | Imports `WhatsAppButton` and `getDictionary`, and renders the button after `HeroSection`. |
-| app/app/_lib/i18n/dictionaries/en.js | modify | Added `whatsapp.label` = "Chat with us on WhatsApp". |
-| app/app/_lib/i18n/dictionaries/it.js | modify | Added `whatsapp.label` = "Scrivici su WhatsApp". |
+| app/app/_ui/Navbar.jsx | modify | Items array sorted alphabetically per locale, icons, Reviews item, one shared render path; the old hard-coded li items were removed |
+| app/app/_lib/zodSchemas.js | modify | Added `reviewSchema` |
+| app/app/_lib/supabase/reviews.js | create | `createReview`, `getReviews` |
+| app/app/_lib/actions.js | modify | Added `createReviewAction` |
+| app/app/reviews/page.js | create | Reviews page |
+| app/app/reviews/_components/ReviewForm/index.jsx, styles.module.css | create | Client form with star radios and per-field errors |
+| app/app/reviews/_components/ReviewList/index.jsx, styles.module.css | create | Plain-text review list |
+| app/app/_lib/i18n/dictionaries/en.js, it.js | modify | `navbar.reviews` and `reviews` section with identical keys |
 
 ## Files not changed
-None. The test file `app/app/_lib/__tests__/whatsapp.test.js` is left to the Tester.
+- app/app/styles.css (3b candidate): `.navbar ul a svg { margin-right: 6px; }` already exists, so no change was needed.
+- app/app/_lib/__tests__/reviewSchema.test.js: test file, belongs to the Tester.
 
 ## Unplanned file changes
 None.
 
 ## New dependencies added
-None. `@fortawesome/free-brands-svg-icons` was already installed, and `faWhatsapp` is present in it.
+None.
 
 ## New environment variables required
-- `NEXT_PUBLIC_WHATSAPP_CHANNEL_URL`: hotel WhatsApp channel URL (https). Default: unset, which hides the button.
+None.
 
 ## Verification
-- ESLint could not run. The repo's `app/.eslintrc.json` is invalid JSON (error at line 4, column 1). This problem was already there and I did not change that file.
-- The existing i18n test suite (`node --test app/_lib/i18n/__tests__/*.test.js`, which includes the en/it parity test) passed 45 of 45.
-- A direct check of the helper gave these results:
-  - A padded `https://whatsapp.com/channel/abc` returned the trimmed URL.
-  - `javascript:alert(1)` returned `null`.
-  - An empty string returned `null`.
-- The component and page were not rendered or run in a browser.
+- ESLint could not run: the existing app/.eslintrc.json is invalid JSON (error at line 4, column 1). This is pre-existing and was not touched.
+- Targeted tests: `node --test app/_lib/i18n/__tests__/*.test.js` gave 45 passed, 0 failed.
+- Runtime check was not enabled.
+- Guidelines applied (kb-testing guidelines.md): G1 alphabetical order, G2 icons, G3 consistent presentation, G4 clear labels, G5 responsive (existing toggle kept), G6 accessibility (aria-hidden icons plus visible text).
 
 ## Assumptions made
-- Deliverable paths in the task (`app/_lib/...`) are relative to the target repo's `app/` directory, so the files live under `app/app/...`.
-- The design found no company guidelines, so I did not search the restricted knowledge base again. I applied repo conventions only.
+- The guidelines are applied to the shared navbar, which changes the order of the existing items; this is a deliberate change flagged in the design.
+- The Navbar diff is large (about 38 lines added and 38 removed) because the four hard-coded li items were replaced by one map; that is inherent to the design.
+- `console.log` in reviews.js matches inbox.js, as noted in the review.
