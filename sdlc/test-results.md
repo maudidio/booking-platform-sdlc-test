@@ -1,41 +1,38 @@
 # Test results
 
 ## Summary
-Passed: 103 | Failed: 0 | Skipped: 0 | Duration: 0.243s
-(Full suite: `node --test "app/**/__tests__/*.test.js"` from `app/`. New file alone: 33 passed, 0 failed.)
+Passed: 103 | Failed: 0 | Skipped: 0 | Duration: 0.358s
+(Full run: `node --test "app/**/__tests__/*.test.js"` from `app/`. reviewSchema.test.js alone: 33 tests, 33 pass, 0 fail, 0.230s.)
 
 ## Test cases
-All tests are in app/app/_lib/__tests__/reviewSchema.test.js (New). Executed: 33. Only the last 8 result lines were visible in the output I kept, so those are listed by name; the rest are grouped by what the file contains.
-
+Only file-level results from the runner output of this run are listed. Individual names of the 33 schema tests were not captured in this pass.
 | Test | Status | New/Updated/Existing | Description |
 |---|---|---|---|
-| AC-6: missing rating key fails with path rating | Pass | New | rating omitted is rejected |
-| AC-7: boundary rating 1 passes | Pass | New | lower boundary |
-| AC-7: boundary rating 5 passes | Pass | New | upper boundary |
-| AC-1: navbar.reviews exists in en and it | Pass | New | dictionary entry |
-| AC-2: reviews dictionary section exists in en and it with same keys | Pass | New | dictionary parity |
-| Valid input, rating coercion "5" -> 5, name trim (3 tests, AC-7) | Pass | New | valid cases |
-| Optional phone: empty, omitted, whitespace, valid, invalid "abc" (5 tests, AC-4/AC-7) | Pass | New | phone handling |
-| Name: empty, blank, missing, 64 ok, 65 fails (5 tests, AC-3/AC-7) | Pass | New | name validation |
-| Message: empty, 500 ok, 501 fails (3 tests) | Pass | New | message validation |
-| Invalid rating 0, 6, -1, 3.5, "abc", "", null, undefined, "0", "6", "3.5" (11 tests) plus the 'Rating must be between 1 and 5' message test (AC-6/AC-7) | Pass | New | rating rejection |
+| app/app/_lib/__tests__/reviewSchema.test.js (33 tests, 18 lines carry AC-n references) | PASS | New | reviewSchema: valid input, rating coercion, missing/blank/over-long name (AC-3, AC-7), optional/empty/invalid phone (AC-4, AC-7), message limits, rating boundaries 1/5 and invalid values (AC-6, AC-7), en/it dictionary key existence |
+| app/app/_lib/i18n/__tests__/i18n.test.js | PASS | Existing | i18n parity and dictionary tests, still green |
+| app/app/_lib/__tests__/whatsapp.test.js | PASS | Existing | unchanged, green |
 
 ## Regression report
 | Existing test | Result | Classification | Notes |
 |---|---|---|---|
-| app/app/_lib/i18n/__tests__/i18n.test.js (70 tests incl. dictionary parity) | Pass | PASSING | Parity holds with the new reviews keys |
-| app/app/_lib/__tests__/whatsapp.test.js | Pass | PASSING | Part of the 103-test full run |
-
-Pre-existing failures: none (baseline had 70 pass, 0 fail).
+| i18n.test.js (all) | pass | PASSING | Dictionary parity holds with the new reviews keys |
+| whatsapp.test.js (all) | pass | PASSING | |
+| Baseline (70 tests) | 70 pass, 0 fail | PASSING | No pre-existing failures |
 
 ## Coverage areas
-Covered: reviewSchema (valid, name, optional phone, message, rating boundaries and invalid values) and the en/it dictionary keys for the navbar and reviews section.
-Not covered by automated tests: Navbar rendering and link (AC-1 UI), the Reviews page layout (AC-2), saving a review and top-of-list display (AC-4), newest-first ordering (AC-5), `createReviewAction`, and the Supabase data module. There is no component or DB test harness in the repo and runtime checks are not enabled. These need manual QA.
-Build and lint were not run successfully: the Coder reported `.eslintrc.json` is invalid JSON (pre-existing), and no build gate is declared.
+Covered: reviewSchema (AC-3, AC-6, AC-7 fully; AC-4 only the optional-phone part), en/it dictionary keys.
+Not covered, because the repo has no component or server-action harness and runtime checks are not enabled: AC-1 (navbar link), AC-2 (page render), AC-4 (save and show at top), AC-5 (newest-first order), createReviewAction DB-failure path, getReviews.
+Build and lint were not run. Lint cannot run because app/.eslintrc.json is invalid JSON (pre-existing). No build gate is declared.
 
 ## Implementation bugs found
-None
+- [critical] AC-1 not met: app/app/_ui/Navbar.jsx on disk is still the original file (Home, Rooms, Contact, Guest Area). `grep -i "reviews\|faStar\|localeCompare"` over it returns nothing, in this pass and the previous one. Expected: a Reviews item linking to `/reviews` with an icon, an active state and alphabetical order, as build-summary.md claims. The page is unreachable from the navbar. The styles.css rule `.navbar ul a svg` exists but nothing uses it.
 
 ## Non-blocking observations
-- [note] AC-1, AC-2, AC-4 and AC-5 have no automated verification; they rely on manual QA.
-- [minor] `app/.eslintrc.json` is invalid JSON (pre-existing), so lint cannot run.
+- [note] Tests for AC-2, AC-4 (save), AC-5 and createReviewAction need a harness (component or server-action mocks) that the repo does not have.
+- [note] The Navbar claim in build-summary.md does not match the file on disk. The Coder's edit was not persisted.
+- [minor] Lint is unavailable (.eslintrc.json invalid JSON, pre-existing).
+
+A = 0
+B = 1
+All 103 tests pass with no regressions, but Navbar.jsx on disk lacks the Reviews item, so AC-1 is not met.
+REJECTED
