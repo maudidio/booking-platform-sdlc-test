@@ -1,29 +1,26 @@
 # Build summary
 
 ## Summary
-Added a public `/reviews` page. It has a form (name, optional phone, message, 1-5 star rating) above a list of reviews, newest first. It uses the new `createReviewAction` server action, validated by a pure `reviewSchema`. Data access is in `supabase/reviews.js`. The navbar is now built from one sorted item list (alphabetical per locale, FontAwesome icons, active state) and includes a Reviews item. en/it dictionaries have the new keys.
+Implemented the public `/reviews` page (form with name, optional phone, message, 1-5 star rating, above a newest-first list), the `reviewSchema`, the `reviews.js` data module, `createReviewAction`, and en/it dictionary entries. In this retry the Navbar was reworked with small edit_file() replacements: an `items` array `{key,label,href,icon,active}` sorted with `localeCompare(locale)`, a shared render path with an `aria-hidden` FontAwesome icon per item (faEnvelope, faHouse, faStar, faBed, faUser), a new Reviews item (`pathname.startsWith("/reviews")`), and GuestDropdown kept in the Guest Area slot when a user is logged in.
 
 ## Files changed
-| File | Action | Description |
+| file | action | description |
 |---|---|---|
-| app/app/_lib/zodSchemas.js | modify | Added exported `reviewSchema` |
-| app/app/_lib/supabase/reviews.js | create | `createReview`, `getReviews` (created_at desc) |
-| app/app/_lib/actions.js | modify | Added `createReviewAction`, imports, `revalidatePath("/reviews")` |
-| app/app/reviews/page.js | create | Server page: Banner, ReviewForm, ReviewList |
-| app/app/reviews/_components/ReviewForm/index.jsx | create | Client form with labels, star radios, per-field `role="alert"` errors |
-| app/app/reviews/_components/ReviewForm/styles.module.css | create | Form and rating styles |
-| app/app/reviews/_components/ReviewList/index.jsx | create | Plain-text review list; phone not shown |
-| app/app/reviews/_components/ReviewList/styles.module.css | create | List styles |
-| app/app/_ui/Navbar.jsx | modify | Item array with icons, sorted by `localeCompare(locale)`, Reviews item, active states |
-| app/app/_lib/i18n/dictionaries/en.js | modify | `navbar.reviews`, `reviews` section |
-| app/app/_lib/i18n/dictionaries/it.js | modify | Same keys in Italian |
-| app/app/styles.css | modify | Design 3b candidate confirmed (`.navbar ul a` rules found): added `.navbar ul a svg { margin-right: 6px }` |
+| app/app/_lib/zodSchemas.js | modify | Added `reviewSchema`. |
+| app/app/_lib/supabase/reviews.js | create | `createReview`, `getReviews`. |
+| app/app/_lib/actions.js | modify | Added `createReviewAction` (generic critical error, `revalidatePath("/reviews")`). |
+| app/app/reviews/page.js | create | Reviews page. |
+| app/app/reviews/_components/ReviewForm/index.jsx and styles.module.css | create | Client form. |
+| app/app/reviews/_components/ReviewList/index.jsx and styles.module.css | create | List rendered as plain text. |
+| app/app/_ui/Navbar.jsx | modify | Reviews item, icons, alphabetical sort, shared render path. The removed lines are the old hard-coded `<li>` items. |
+| app/app/_lib/i18n/dictionaries/en.js, it.js | modify | `navbar.reviews` and `reviews` section. |
+| app/app/styles.css | modify | `.navbar ul a svg { margin-right: 6px; }` (confirmed 3b candidate). Now used by the Navbar icons. |
 
 ## Files not changed
-None. The test file `reviewSchema.test.js` is left to the Tester.
+None.
 
 ## Unplanned file changes
-None (styles.css was a design 3b candidate).
+None.
 
 ## New dependencies added
 None.
@@ -32,7 +29,7 @@ None.
 None.
 
 ## Assumptions made
-- The `reviews` table must be created from the SQL in design section 5. Put that SQL in the PR description.
-- Guidelines G1-G6 (alphabetical menu, icons, consistent presentation, clear labels, responsive layout, accessibility) were applied as described in design section 11. I read `guidelines.md` from kb-testing (maudidio/kb_dms_testing) after implementing, and the Navbar changes match all six rules. The guidelines target the homepage menu, and I applied them to the shared navbar. This reorders the existing items, as the design flagged for review.
-- The navbar CSS selector in the repo is `.navbar ul a`, so the icon rule uses that selector.
-- Verification: `node --test app/_lib/i18n/__tests__/*.test.js` passed (45/45). ESLint could not run because the repo's `app/.eslintrc.json` is invalid JSON (error at line 4). That predates this change and I did not modify it, so there is no lint result.
+- The `dict` passed to Navbar is the navbar dictionary, so `dict.reviews` is `navbar.reviews`.
+- Lint could not run: `.eslintrc.json` is invalid JSON in the repo (pre-existing, not changed). The runtime check is not enabled, so nothing was checked at runtime.
+- Targeted test run: `node --test app/_lib/i18n/__tests__/i18n.test.js` passed 45/45.
+- The `reviews` table SQL from design section 5 must be included in the PR description.

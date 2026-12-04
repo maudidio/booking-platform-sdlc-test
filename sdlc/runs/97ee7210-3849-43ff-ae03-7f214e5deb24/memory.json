@@ -1,6 +1,12 @@
 {
   "injected": {
-    "coder:0": []
+    "coder:0": [],
+    "coder:1": [
+      {
+        "dates": 2,
+        "finding": "Not modified: no Reviews item, no FontAwesome icons (faHouse, faStar, faBed, faEnvelope, faUser), no localeCompare sort, hard-coded li items remain. Contradicts build-summary.md. AC-1 fails, and the guideline rules G1, G2 and G3 cited in design section 11 are not implemented."
+      }
+    ]
   },
   "slot": "recurring_rejection_patterns"
 }
