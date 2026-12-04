@@ -1,38 +1,32 @@
-# Reviews page: submit a review and see all customer reviews
+# Reviews page: filter reviews by text with a clear button
 
 ### Goal
 
-Let visitors submit a review and read other customers' reviews on one new "Reviews" page reachable from the main menu.
+Let visitors narrow the reviews list by typing a string that must appear in the review message.
 
 ### Scope
 
-- New route `/reviews` (app/reviews/page.js) with a form above a list of reviews.
-- Form fields: name (mandatory), phone (optional), message, star rating 1-5.
-- Zod schema `reviewSchema` in app/_lib/zodSchemas.js; server action to create a review; data access in app/_lib/supabase/reviews.js following app/_lib/supabase/inbox.js (table `reviews`: id, created_at, name, phone, message, rating).
-- After a successful submit the review is stored and appears in the list below the form on the same page.
-- List sorted by insert date, newest first. No sort controls.
-- Add a "Reviews" item to the navbar (app/_ui/Navbar.jsx) linking to `/reviews`, with active state, plus `reviews` entries in the en and it dictionaries.
+- Add a filter text input and a "Clear filter" button on `/reviews` above the list.
+- Pure helper `filterReviews(reviews, query)` in app/_lib (case-insensitive substring match on message; empty or whitespace query returns all), with unit tests.
+- Keep newest-first order when filtered.
+- Add en and it dictionary strings.
 
 ### Constraints
 
-- Follow existing conventions (Next.js app router, CSS modules, i18n dictionaries in app/_lib/i18n/dictionaries).
-- Validation lives in a pure, exported schema so it can be unit tested with `node --test` (app/**/__tests__/*.test.js).
-- The `reviews` Supabase table must exist; include the SQL in the PR description.
-- The indexed snapshot (caf44468cf) shows no Reviews menu item although the board lists a similar story as done; check the current Navbar and avoid duplicating it.
-- Render review text as plain text.
+- Depends on the Reviews page story being merged.
+- Helper must be pure so it runs under `node --test`.
+- No sort options.
 
 ### Acceptance criteria
 
-- AC-1: Given the home page, When the user looks at the navbar, Then a "Reviews" item is shown and clicking it opens `/reviews`.
-- AC-2: Given the Reviews page, When it loads, Then the form (name, phone, message, 1-5 star rating) is shown with existing reviews listed below it.
-- AC-3: Given the form with an empty name, When the user submits, Then the review is not saved and a validation error is shown for name.
-- AC-4: Given name, rating and message are filled and phone is empty, When the user submits, Then the review is saved and appears at the top of the list on the same page.
-- AC-5: Given several reviews exist, When the page loads, Then they are ordered newest first.
-- AC-6: Given a rating outside 1-5 or none selected, When the user submits, Then the review is rejected with an error.
-- AC-7: Given the schema unit tests, When `node --test` runs, Then they cover valid input, missing name, optional phone and invalid rating.
+- AC-1: Given reviews exist, When the user types "cost" in the filter, Then only reviews whose message contains "cost" (case-insensitive) are shown.
+- AC-2: Given a filter is applied, When the user clicks "Clear filter", Then the input is emptied and all reviews are shown.
+- AC-3: Given a filter matches no review, When the list renders, Then a "no reviews found" message is shown.
+- AC-4: Given a filter is active, When the user submits a new matching review, Then it appears at the top of the filtered list.
+- AC-5: Given the unit tests, When `node --test` runs, Then they cover match, case-insensitivity, empty query and no match.
 
 ### Non-goals
 
-- Filtering reviews (separate story).
-- Sorting options, editing, deleting or moderating reviews.
-- Requiring authentication to submit.
+- Filtering by name or rating.
+- Server-side search or pagination.
+- Changing the sort order.
