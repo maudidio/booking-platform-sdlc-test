@@ -1,0 +1,16 @@
+{
+  "deliverables": [
+    {"path": "app/_lib/zodSchemas.js", "type": "MODIFY", "description": "Add exported pure reviewSchema (name, optional phone, message, rating 1-5).", "agent": "Coder"},
+    {"path": "app/_lib/supabase/reviews.js", "type": "CREATE", "description": "createReview and getReviews (newest first) following inbox.js.", "agent": "Coder"},
+    {"path": "app/_lib/actions.js", "type": "MODIFY", "description": "Add createReviewAction validating with reviewSchema and revalidating /reviews.", "agent": "Coder"},
+    {"path": "app/reviews/page.js", "type": "CREATE", "description": "Reviews page with form above the list of reviews.", "agent": "Coder"},
+    {"path": "app/reviews/_components/ReviewForm/index.jsx", "type": "CREATE", "description": "Client form with star rating radios and per-field errors.", "agent": "Coder"},
+    {"path": "app/reviews/_components/ReviewForm/styles.module.css", "type": "CREATE", "description": "Styles for the review form and star rating.", "agent": "Coder"},
+    {"path": "app/reviews/_components/ReviewList/index.jsx", "type": "CREATE", "description": "Renders reviews as plain text.", "agent": "Coder"},
+    {"path": "app/reviews/_components/ReviewList/styles.module.css", "type": "CREATE", "description": "Styles for the review list.", "agent": "Coder"},
+    {"path": "app/_ui/Navbar.jsx", "type": "MODIFY", "description": "Add Reviews item with icon and active state; alphabetical order with icons per guidelines.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/en.js", "type": "MODIFY", "description": "Add navbar.reviews and reviews section.", "agent": "Coder"},
+    {"path": "app/_lib/i18n/dictionaries/it.js", "type": "MODIFY", "description": "Add navbar.reviews and reviews section with same keys as en.", "agent": "Coder"},
+    {"path": "app/_lib/__tests__/reviewSchema.test.js", "type": "CREATE", "description": "node:test unit tests for reviewSchema: valid, missing name, optional phone, invalid rating.", "agent": "Tester"}
+  ]
+}
