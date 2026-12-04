@@ -25,6 +25,12 @@
         "dates": 2,
         "finding": "Lint cannot run: .eslintrc.json is invalid JSON (pre-existing)."
       }
+    ],
+    "tester:2": [
+      {
+        "dates": 2,
+        "finding": "Lint cannot run: .eslintrc.json is invalid JSON (pre-existing)."
+      }
     ]
   },
   "slot": "recurring_rejection_patterns"
