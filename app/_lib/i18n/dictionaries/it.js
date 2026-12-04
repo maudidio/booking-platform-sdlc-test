@@ -27,6 +27,10 @@ const it = {
     success: "Grazie! La tua recensione è stata pubblicata",
     listTitle: "Cosa dicono i nostri ospiti",
     empty: "Ancora nessuna recensione. Sii il primo!",
+    filterLabel: "Filtra le recensioni per testo",
+    filterPlaceholder: "Cerca nelle recensioni...",
+    clearFilter: "Cancella filtro",
+    noResults: "Nessuna recensione trovata",
     anonymousError: "Controlla i campi evidenziati",
   },
   footer: {

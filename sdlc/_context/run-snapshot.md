@@ -2,8 +2,8 @@
 
 - repo: maudidio/booking-platform-sdlc-test
 - base branch: main
-- base commit: caf44468cf36f35620911d48232ec42d183aad3f
-- work branch: sdlc/run/97ee7210-3849-43ff-ae03-7f214e5deb24
+- base commit: 8a0fc56bd8c982e8e12d0aaace4dc430ffbe32f1
+- work branch: sdlc/run/012c1c60-1524-4c1a-be77-da18767d9ce8
 - stack: python
 - test command: `node --test "app/**/__tests__/*.test.js"` (run from `app/`)
 - target repo is checked out under `app/`; SDLC artefacts go to `sdlc/`
@@ -57,6 +57,7 @@
 - app/app/_components/Slider.jsx
 - app/app/_components/WhatsAppButton/index.jsx
 - app/app/_components/WhatsAppButton/styles.module.css
+- app/app/_lib/__tests__/reviewSchema.test.js
 - app/app/_lib/__tests__/whatsapp.test.js
 - app/app/_lib/actions.js
 - app/app/_lib/authjs/credentialsCallback.js
@@ -72,6 +73,7 @@
 - app/app/_lib/supabase/guests.js
 - app/app/_lib/supabase/inbox.js
 - app/app/_lib/supabase/reservations.js
+- app/app/_lib/supabase/reviews.js
 - app/app/_lib/supabase/rooms.js
 - app/app/_lib/supabase/supabaseRiskyClient.js
 - app/app/_lib/whatsapp.js
@@ -157,6 +159,11 @@
 - app/app/reservations/edit/[id]/_components/ReservationForm/index.jsx
 - app/app/reservations/edit/[id]/_components/ReservationForm/styles.module.css
 - app/app/reservations/edit/[id]/page.js
+- app/app/reviews/_components/ReviewForm/index.jsx
+- app/app/reviews/_components/ReviewForm/styles.module.css
+- app/app/reviews/_components/ReviewList/index.jsx
+- app/app/reviews/_components/ReviewList/styles.module.css
+- app/app/reviews/page.js
 - app/app/rooms/[room_slug]/_components/BookingPolicy/index.jsx
 - app/app/rooms/[room_slug]/_components/BookingPolicy/styles.module.css
 - app/app/rooms/[room_slug]/_components/Facilities/index.jsx
@@ -308,10 +315,3 @@
 - app/node_modules/@auth/core/lib/symbols.js
 - app/node_modules/@auth/core/lib/utils/actions.d.ts
 - app/node_modules/@auth/core/lib/utils/actions.d.ts.map
-- app/node_modules/@auth/core/lib/utils/actions.js
-- app/node_modules/@auth/core/lib/utils/assert.d.ts
-- app/node_modules/@auth/core/lib/utils/assert.d.ts.map
-- app/node_modules/@auth/core/lib/utils/assert.js
-- app/node_modules/@auth/core/lib/utils/callback-url.d.ts
-- app/node_modules/@auth/core/lib/utils/callback-url.d.ts.map
-- app/node_modules/@auth/core/lib/utils/callback-url.js

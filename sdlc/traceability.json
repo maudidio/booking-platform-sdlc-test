@@ -1,62 +1,46 @@
 [
   {
     "criterion": "AC-1",
-    "text": "Given the home page, When the user looks at the navbar, Then a \"Reviews\" item is shown and clicking it opens `/reviews`.",
+    "text": "Given reviews exist, When the user types \"cost\" in the filter, Then only reviews whose message contains \"cost\" (case-insensitive) are shown.",
     "probes": [],
     "tests": [
-      "app/app/_lib/__tests__/reviewSchema.test.js"
+      "app/app/_lib/__tests__/filterReviews.test.js"
     ],
     "status": "test-linked"
   },
   {
     "criterion": "AC-2",
-    "text": "Given the Reviews page, When it loads, Then the form (name, phone, message, 1-5 star rating) is shown with existing reviews listed below it.",
+    "text": "Given a filter is applied, When the user clicks \"Clear filter\", Then the input is emptied and all reviews are shown.",
     "probes": [],
     "tests": [
-      "app/app/_lib/__tests__/reviewSchema.test.js"
+      "app/app/_lib/__tests__/filterReviews.test.js"
     ],
     "status": "test-linked"
   },
   {
     "criterion": "AC-3",
-    "text": "Given the form with an empty name, When the user submits, Then the review is not saved and a validation error is shown for name.",
+    "text": "Given a filter matches no review, When the list renders, Then a \"no reviews found\" message is shown.",
     "probes": [],
     "tests": [
-      "app/app/_lib/__tests__/reviewSchema.test.js"
+      "app/app/_lib/__tests__/filterReviews.test.js"
     ],
     "status": "test-linked"
   },
   {
     "criterion": "AC-4",
-    "text": "Given name, rating and message are filled and phone is empty, When the user submits, Then the review is saved and appears at the top of the list on the same page.",
+    "text": "Given a filter is active, When the user submits a new matching review, Then it appears at the top of the filtered list.",
     "probes": [],
     "tests": [
-      "app/app/_lib/__tests__/reviewSchema.test.js"
+      "app/app/_lib/__tests__/filterReviews.test.js"
     ],
     "status": "test-linked"
   },
   {
     "criterion": "AC-5",
-    "text": "Given several reviews exist, When the page loads, Then they are ordered newest first.",
-    "probes": [],
-    "tests": [],
-    "status": "UNCOVERED"
-  },
-  {
-    "criterion": "AC-6",
-    "text": "Given a rating outside 1-5 or none selected, When the user submits, Then the review is rejected with an error.",
+    "text": "Given the unit tests, When `node --test` runs, Then they cover match, case-insensitivity, empty query and no match.",
     "probes": [],
     "tests": [
-      "app/app/_lib/__tests__/reviewSchema.test.js"
-    ],
-    "status": "test-linked"
-  },
-  {
-    "criterion": "AC-7",
-    "text": "Given the schema unit tests, When `node --test` runs, Then they cover valid input, missing name, optional phone and invalid rating.",
-    "probes": [],
-    "tests": [
-      "app/app/_lib/__tests__/reviewSchema.test.js"
+      "app/app/_lib/__tests__/filterReviews.test.js"
     ],
     "status": "test-linked"
   }

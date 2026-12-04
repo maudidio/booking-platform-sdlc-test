@@ -1,25 +1,39 @@
 # Code review
 
 ## Verdict
-REJECTED
+APPROVED
 
 ## Summary
-The build summary claims app/app/_ui/Navbar.jsx was reworked (sorted items array, icons, Reviews item). The file on disk is still the original: it has no Reviews item, no icons in links, no sorting, and keeps the four hard-coded li items. The claimed edit was not persisted. Runtime check was SKIPPED, so nothing was verified at runtime. Other changed files were not reviewed in this pass because this finding blocks approval.
+The implementation matches the design. The pure helper `filterReviews` does a trimmed, case-insensitive substring match, preserves order, returns all reviews for an empty query, and handles non-array and non-string inputs defensively. `ReviewsSection` is a client component that owns the query state and renders a labelled input, a type="button" Clear button, and a `ReviewList` that receives the filtered reviews and an `isFiltered` prop. `ReviewList` shows `dict.noResults` with `role="status"` only when filtered (AC-3). `page.js` renders `ReviewsSection`. The en and it dictionaries have identical key sets. Because the query state lives in the client component, it survives the server revalidation after `createReviewAction`, so a new matching review appears at the top of the filtered list (AC-4). All 7 required deliverables exist, and no files outside the design's scope were changed. The runtime check was SKIPPED, so nothing was verified at runtime. The linter did not run because `.eslintrc.json` is pre-existing and invalid. There are no new client network calls. Section 11 of the design names no applicable restricted rule ids, and I ran no additional search_restricted queries of my own.
 
 ## Findings
 | Severity | File | Line / area | Issue | Suggested fix |
 |---|---|---|---|---|
-| critical | app/app/_ui/Navbar.jsx | whole file | Navbar rework is absent. No `/reviews` link, no `items` array, no `localeCompare` sort, no FontAwesome icons besides faBars/faClose. AC-1 is not met, and guidelines G1 (alphabetical order) and G2 (icons) from design section 11 are not met. The build summary claim that the result was confirmed by re-reading the file is contradicted by the file content. | Re-apply the design step 7 change by rewriting the whole file with write_file, then re-read it to confirm. Include Contact/faEnvelope, Home/faHouse, Reviews/faStar (startsWith /reviews), Rooms/faBed, Guest Area/faUser with GuestDropdown when user is set, sorted by label.localeCompare(other, locale), icon aria-hidden before the visible label. |
+| nit | app/reviews/_components/ReviewsSection/index.jsx | Clear button `disabled={query === ""}` | A whitespace-only query enables the button even though `isFiltered` is false. This is harmless and follows the design. | None required. |
+| minor | (process) | Lint / runtime | Lint was not verified and the runtime check was skipped. | Confirm in a later stage. |
 
 ## Checklist
-- [ ] Implementation matches the design exactly
-- [ ] All endpoints, parameters, and response shapes are correct
-- [ ] All error cases are handled as specified in design section 7
-- [x] No silent failures or swallowed exceptions (in reviewed file)
-- [ ] Code matches existing style
-- [ ] Scope and regression risk (summary inaccurate about Navbar)
+- [x] Implementation matches the design exactly
+- [x] All endpoints, parameters, and response shapes are correct (no endpoints changed)
+- [x] All error cases are handled as specified in design section 7
+- [x] No silent failures or swallowed exceptions
+- [x] All inputs are validated before use (helper is defensive)
+- [x] Passwords/secrets are never logged or returned
+- [x] Authentication/authorization is unchanged and not required for this feature
+- [x] No string-interpolated database queries
+- [x] No sensitive data in error messages
+- [x] Code matches the existing style (lint not verified)
+- [x] Functions are small and single-purpose
+- [x] No dead code or unnecessary complexity
+- [x] No unjustified `any` (plain JS)
+- [x] Maintainable and readable
+- [x] No magic values that need constants
+- [x] Error messages are clear
+- [x] Coder only modified files in the design scope
+- [x] No undocumented out-of-scope changes
 
 ## Regression risk areas
-- app/app/_ui/Navbar.jsx: menu order, active states, GuestDropdown slot, mobile toggle, /reviews link.
-- app/app/_lib/i18n/dictionaries/en.js and it.js: key parity (navbar.reviews, reviews section).
-- app/app/_lib/actions.js and zodSchemas.js: existing contactAction and schemas unaffected.
+- app/_lib/filterReviews.js: the Tester should cover match, case-insensitivity, empty or whitespace query, no match, order preservation, non-array reviews and non-string query.
+- app/reviews/_components/ReviewList/index.jsx: the empty message for unfiltered vs filtered lists (`dict.empty` vs `dict.noResults`).
+- app/reviews/page.js and ReviewsSection: filter state kept after submitting a review via `createReviewAction`.
+- en.js and it.js: key parity of the `reviews` section, including the four new keys.

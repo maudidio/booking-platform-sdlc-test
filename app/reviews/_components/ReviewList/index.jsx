@@ -9,12 +9,14 @@ function formatDate(value) {
   return Number.isNaN(date.getTime()) ? "" : date.toISOString().slice(0, 10);
 }
 
-function ReviewList({ reviews, dict }) {
+function ReviewList({ reviews, dict, isFiltered = false }) {
   return (
     <section className={styles.reviewList}>
       <h3>{dict.listTitle}</h3>
       {reviews.length === 0 ? (
-        <p>{dict.empty}</p>
+        <p role={isFiltered ? "status" : undefined}>
+          {isFiltered ? dict.noResults : dict.empty}
+        </p>
       ) : (
         <ul>
           {reviews.map((review) => (
