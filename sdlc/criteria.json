@@ -1,0 +1,22 @@
+[
+  {
+    "id": "AC-1",
+    "text": "Given reviews exist, When the user types \"cost\" in the filter, Then only reviews whose message contains \"cost\" (case-insensitive) are shown."
+  },
+  {
+    "id": "AC-2",
+    "text": "Given a filter is applied, When the user clicks \"Clear filter\", Then the input is emptied and all reviews are shown."
+  },
+  {
+    "id": "AC-3",
+    "text": "Given a filter matches no review, When the list renders, Then a \"no reviews found\" message is shown."
+  },
+  {
+    "id": "AC-4",
+    "text": "Given a filter is active, When the user submits a new matching review, Then it appears at the top of the filtered list."
+  },
+  {
+    "id": "AC-5",
+    "text": "Given the unit tests, When `node --test` runs, Then they cover match, case-insensitivity, empty query and no match."
+  }
+]
