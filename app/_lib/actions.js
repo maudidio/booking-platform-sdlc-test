@@ -1,6 +1,11 @@
 "use server";
 import { auth, signIn, signOut } from "@/auth";
-import { contactSchema, signInSchema, signupSchema } from "./zodSchemas";
+import {
+  contactSchema,
+  reviewSchema,
+  signInSchema,
+  signupSchema,
+} from "./zodSchemas";
 import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import { areIntervalsOverlapping, isBefore, isValid } from "date-fns";
@@ -16,6 +21,7 @@ import { revalidatePath } from "next/cache";
 import { createGuest, getGuestByEmail } from "./supabase/guests";
 import { hash, hashSync } from "bcryptjs";
 import { createMessage } from "./supabase/inbox";
+import { createReview } from "./supabase/reviews";
 
 export async function authAction(prevState, formData) {
   // await new Promise((res) => setTimeout(res, 500));
@@ -257,4 +263,40 @@ export async function contactAction(state, formData) {
   }
 
   return { ...currentState, isSuccess: true, errors: {} };
+}
+
+export async function createReviewAction(state, formData) {
+  const currentState = {
+    errors: {},
+    isSuccess: false,
+  };
+
+  const validation = reviewSchema.safeParse({
+    name: formData.get("name"),
+    phone: formData.get("phone"),
+    message: formData.get("message"),
+    rating: formData.get("rating"),
+  });
+
+  if (!validation.success) {
+    const errors = {};
+    validation.error.issues.forEach((item) => {
+      errors[item.path.at(0) ?? "unknown"] = item.message;
+    });
+    return { ...currentState, errors };
+  }
+
+  try {
+    await createReview(validation.data);
+  } catch (err) {
+    return {
+      ...currentState,
+      errors: {
+        critical: "Could not save your review. Please try again.",
+      },
+    };
+  }
+
+  revalidatePath("/reviews");
+  return { ...currentState, isSuccess: true };
 }

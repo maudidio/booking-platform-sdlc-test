@@ -101,6 +101,10 @@ header nav ul {
   transition: all 150ms linear;
 }
 
+.navbar ul a svg {
+  margin-right: 6px;
+}
+
 .navbar ul a:hover, .navbar ul a.active {
   color: #dc143c;
 }
